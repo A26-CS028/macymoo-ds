@@ -1,9 +1,9 @@
 # Data Dictionary macyMOO
 
-**Versi:** 1.3 · **Tanggal:** 13 November 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
-**Acuan skema:** `backend/migrations/001_init.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `250911f` (13 Nov 2026). Review ERD dinyatakan selesai oleh Full-Stack.
+**Versi:** 1.4 · **Tanggal:** 1 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
+**Acuan skema:** `backend/migrations/001_init.sql` dan `003_admin_akun.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `71a06d5` (1 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
 **Acuan lain:** `macymoo_Keputusan_Final.md` (KF), `erd_review_notes.md`, kesepakatan label MooLabel v0.3.
-**Database:** PostgreSQL (Neon) · 16 tabel · 92 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
+**Database:** PostgreSQL (Neon) · 17 tabel · 104 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
 
 Full-Stack adalah pemilik skema dan migrasi. Nama kolom di dokumen ini mengikuti SQL apa adanya; perubahan kolom harus dikabarkan ke DS agar dokumen ini diperbarui.
 
@@ -163,6 +163,25 @@ Satu review per pesanan.
 | admin_users | `id` | INTEGER | Identitas admin | PK, identity | Sistem | |
 | admin_users | `username` | TEXT | Nama login | NOT NULL, UNIQUE | Sistem | |
 | admin_users | `password_hash` | TEXT | Hash kata sandi | NOT NULL | Backend | Tidak pernah dipakai di analisis |
+| admin_users | `email` | TEXT | Email pemulihan untuk lupa kata sandi | Opsional; UNIQUE tanpa beda huruf besar/kecil (`lower(email)`) | Admin di halaman Akun & Keamanan | Baru disimpan setelah kode verifikasi dimasukkan. **PII** |
+| admin_users | `email_verified_at` | TIMESTAMPTZ | Waktu email diverifikasi | Opsional | Backend | |
+| admin_users | `password_changed_at` | TIMESTAMPTZ | Waktu kata sandi terakhir diganti atau direset | Opsional; NULL = belum pernah diganti | Backend | Sesi login sebelum waktu ini ditolak |
+
+## 11a. admin_codes
+
+Kode 6 angka yang dikirim lewat email untuk verifikasi email dan lupa kata sandi. Bukan data bisnis; tidak dipakai untuk analisis.
+
+| Table | Field | Data type | Description | Example/constraint | Source/relationship | Notes |
+|---|---|---|---|---|---|---|
+| admin_codes | `id` | INTEGER | Identitas kode | PK, identity | Sistem | |
+| admin_codes | `admin_id` | INTEGER | Admin pemilik kode | FK → `admin_users.id`, NOT NULL, ON DELETE CASCADE | 1 admin : N kode | |
+| admin_codes | `purpose` | TEXT | Kegunaan kode | NOT NULL, CHECK `verify_email`, `reset_password` | Backend | |
+| admin_codes | `email` | TEXT | Alamat tujuan kode | NOT NULL | Backend | `verify_email` = alamat baru; `reset_password` = alamat admin saat kode diminta. **PII** |
+| admin_codes | `code_hash` | TEXT | HMAC kode | NOT NULL | Backend | Kode asli tidak disimpan |
+| admin_codes | `attempts` | SMALLINT | Jumlah percobaan salah | NOT NULL, DEFAULT 0 | Backend | Gugur setelah 5 kali salah |
+| admin_codes | `expires_at` | TIMESTAMPTZ | Batas berlaku | NOT NULL | Backend | 15 menit setelah dibuat |
+| admin_codes | `used_at` | TIMESTAMPTZ | Waktu kode dipakai | Opsional | Backend | Sekali pakai |
+| admin_codes | `created_at` | TIMESTAMPTZ | Waktu kode dibuat | NOT NULL, DEFAULT now() | Sistem | |
 
 ## 12. order_events
 
@@ -261,7 +280,7 @@ Sesuai kesepakatan label v0.3 dengan AI Engineer (dikonfirmasi Nabila). Urutan s
 
 ## 20. Data pribadi (PII)
 
-`orders.customer_name`, `orders.phone`, `deliveries.address` (di-NULL-kan saat Anonimkan), serta teks bebas `order_items.note`, `reviews.comment`, `chat_logs.user_message` yang bisa memuat data pribadi. Data analisis dan view Rekap tidak boleh memuat kolom ini.
+`orders.customer_name`, `orders.phone`, `deliveries.address` (di-NULL-kan saat Anonimkan), serta teks bebas `order_items.note`, `reviews.comment`, `chat_logs.user_message` yang bisa memuat data pribadi. Data pribadi admin: `admin_users.email` dan `admin_codes.email`. Data analisis dan view Rekap tidak boleh memuat kolom ini.
 
 ## 21. Keterbatasan skema (diterima)
 
@@ -304,3 +323,4 @@ Tanpa label 17,0%, multi-label 26,0%. Catatan tulisan anggota (`M##`) belum dima
 | 1.1 | 12 Nov 2026 | Menambahkan bagian 22: kamus kolom dan jumlah dataset MooLabel v1 |
 | 1.2 | 12 Nov 2026 | Menambahkan key `wa_number` (nomor WhatsApp Nabila) di `settings`, sesuai perubahan KF 12 Nov 2026 |
 | 1.3 | 13 Nov 2026 | Mengikuti `001_init.sql` commit `250911f`: nilai `orders.status`, `pay_status`, `deliveries.delivery_status`, dan `order_events` ditulis `snake_case` sama dengan OpenAPI; `event_type` menjadi 8 nilai; tambah kolom `menus.description` (92 kolom) |
+| 1.4 | 1 Des 2026 | Mengikuti migrasi `003_admin_akun.sql` (FS PR #86, commit `71a06d5`): kolom `email`, `email_verified_at`, `password_changed_at` di `admin_users`; tabel baru `admin_codes` sebagai bagian 11a (nomor bagian lain tetap, jadi rujukan bagian 17 dan 18 tidak berubah); PII admin di bagian 20 (17 tabel, 104 kolom) |
