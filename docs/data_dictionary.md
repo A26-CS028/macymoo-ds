@@ -217,7 +217,7 @@ Lewat batas bayar tidak dicatat sebagai event; dihitung dari `orders.invoice_sen
 |---|---|---|---|---|---|---|
 | settings | `key` | TEXT | Nama pengaturan | PK | Nabila / sistem | Mis. info rekening, QRIS, `wa_number` |
 | settings | `value` | TEXT | Nilai pengaturan | Opsional | Nabila | |
-| settings | key `wa_number` | TEXT (di `value`) | Nomor WhatsApp Nabila, tujuan tombol Kabari Nabila (`wa_link` di `POST /orders` dan `GET /orders/status/{token}`) | `6281234567890`; hanya angka, pola `^62[0-9]{8,13}$` (divalidasi API) | Nabila lewat `PUT /admin/settings` | Belum diisi → `wa_link` `null` dan tombol disembunyikan. Boleh tampil publik; bukan PII pelanggan (KF 8, 12 Nov 2026) |
+| settings | key `wa_number` | TEXT (di `value`) | Nomor WhatsApp Macyourmoo, tujuan tombol Kabari Macyourmoo (`wa_link` di `POST /orders` dan `GET /orders/status/{token}`) dan tombol WhatsApp di MooBot (`wa_link` di `GET /contact`) | `6281234567890`; hanya angka, pola `^62[0-9]{8,13}$` (divalidasi API) | Nabila lewat `PUT /admin/settings` | Belum diisi → `wa_link` `null` dan tombol disembunyikan. Boleh tampil publik; bukan PII pelanggan (KF 8, 12 Nov 2026) |
 
 ## 15. chat_logs
 
