@@ -10,7 +10,7 @@ Berisi analisis data pesanan dan pembuat dataset MooLabel.
 | `data/dummy/` | Pembuat data pesanan dummy (`generate_orders.py`) dan hasilnya |
 | `data/raw/` | Invoice asli. **Tidak di-commit** (di-.gitignore), disimpan di Drive tim |
 | `data/processed/` | Data olahan. Tidak di-commit jika berasal dari invoice asli |
-| `notebooks/` | `01_wrangling`, `02_pertanyaan_bisnis` (lima pertanyaan bisnis), `03_cek_ketepatan` |
+| `notebooks/` | `01_wrangling` (11 invoice asli), `02_pertanyaan_bisnis` (omzet harian dan mingguan, Q1 omzet per menu, pembanding Rekap aplikasi), `03_cek_ketepatan` (Q2 sampai Q5, masing-masing dengan cek ketepatan) |
 | `moolabel-dataset/` | Template, pembuat, dan validator dataset MooLabel |
 | `streamlit/` | Dasbor lokal, tidak di-deploy |
 | `reports/` | `temuan_rekomendasi.md` |
@@ -22,7 +22,7 @@ Alur di `moolabel-dataset/`:
 
 1. `templates.csv` berisi `template_id, split, labels, pattern`.
 2. `generate.py` membuat parafrase dari template dengan random seed tetap.
-3. `validate.py` memeriksa kebocoran train/test dan contoh positif per label.
+3. `validate.py` memeriksa kebocoran train/test, kecocokan label dan split tiap catatan dengan `templates.csv`, dan jumlah contoh positif per label.
 4. Hasil ada di `output/moolabel_v2.csv` (v1 tetap disimpan).
 
 Versi baru dibuat sebagai file baru (`v2`, `v3`), jangan menimpa versi lama.
@@ -44,7 +44,7 @@ streamlit run streamlit/app.py          # prototipe Rekap, lokal saja
 Ringkasan dari `reports/temuan_rekomendasi.md` (draf 1 Des 2026). Angka di bawah dari **data dummy**, jadi hanya membuktikan rumus, bukan kondisi usaha.
 
 - 11 invoice asli belum cukup untuk lima pertanyaan bisnis: 10 dari satu pelanggan tetap (hanya Wraphoria), tanpa tanggal kirim dan status bayar.
-- Rumus kelima pertanyaan lolos cek ketepatan di data dummy. Omzet Rp27.973.000; Mackster terbesar (29,6%), Wraphoria terbanyak terjual.
+- Rumus kelima pertanyaan lolos cek ketepatan di data dummy. Omzet Rp27.973.000; Mackster terbesar (29,6%), Wraphoria terbanyak terjual. Menu teratas per minggu berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nutrimac 3.
 - Join tanpa agregasi tabel anak membuat omzet 64% lebih besar.
 - Rumus "lewat batas bayar" di data dictionary bagian 18 perlu ditambah `status = 'menunggu_pembayaran'` agar sama dengan aplikasi.
 - Berikutnya: jalankan ulang notebook 02 dan 03 dengan data aplikasi.
