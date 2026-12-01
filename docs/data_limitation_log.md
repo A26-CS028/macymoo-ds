@@ -15,6 +15,7 @@ KF = *Keputusan Final* (dokumen tim di luar repo, versi 18 November 2026); angka
 | L06 | Harga komponen bundling tidak dipecah | MYM-KPZ | Omzet Nutrimac/Coklat cup tidak bisa dipisah. Di aplikasi bundling juga disimpan satu baris (item bebas, KF 10), jadi keterbatasan ini tetap berlaku |
 | L07 | Invoice nomor 009 dan revisi v1/v2 dari WPH/007 tidak ada | Penomoran | Dataset mungkin tidak lengkap |
 | L08 | 10/11 invoice untuk satu pelanggan dengan satu menu (juga dicatat di KF 9.5) | Inventaris | Hasil tidak mewakili seluruh penjualan; tidak cukup untuk forecasting |
+| L09 | Belum ada pesanan asli di aplikasi. Per 1 Des 2026 production hanya berisi 17 pesanan uji (16 Dibatalkan, 1 Selesai Rp35.000), dan demo memakai data uji (KF 15) | Aplikasi (production) | Cek ketepatan akhir dengan data aplikasi ditunda sampai Nabila memakai aplikasi. Rumus sudah dibuktikan di data dummy (notebook 03) dan dibandingkan dengan Rekap aplikasi (notebook 02) |
 
 ## B. Format yang tidak konsisten
 
@@ -35,7 +36,7 @@ KF = *Keputusan Final* (dokumen tim di luar repo, versi 18 November 2026); angka
 
 | ID | Definisi | Status |
 |---|---|---|
-| D01 | Omzet = nilai item pesanan berstatus Diproses atau Selesai (keputusan tim 18 Nov 2026), bukan saat dibayar lunas. Menunggu Konfirmasi (bisa berisi spam), Menunggu Pembayaran, dan Dibatalkan tidak dihitung. Ongkir **tidak** termasuk omzet. Diskon tidak dikurangkan di omzet per menu karena hanya tercatat per pesanan | **Disetujui DS 2 (12 Nov 2026), diubah 18 Nov 2026.** Sesuai rumus Omzet di data dictionary bagian 18 (`orders.status IN ('diproses', 'selesai')`) dan view `recap_deliveries` macymoo-fs |
+| D01 | Omzet = nilai item pesanan berstatus Diproses atau Selesai (keputusan tim 18 Nov 2026), bukan saat dibayar lunas. Menunggu Konfirmasi (bisa berisi spam), Menunggu Pembayaran, dan Dibatalkan tidak dihitung. Ongkir **tidak** termasuk omzet. Diskon tidak dikurangkan di omzet per menu karena hanya tercatat per pesanan | **Disetujui DS 2 (12 Nov 2026), diubah 18 Nov 2026.** Sesuai rumus Omzet di data dictionary bagian 18 (`orders.status IN ('diproses', 'selesai')`) dan view `recap_deliveries` macymoo-fs. `Dokumentasi_DS_Minggu1.docx` dan PDF-nya (13 Nov) masih memuat versi 12 Nov (`status <> 'dibatalkan'`, diakui saat ditagih); yang berlaku adalah versi 18 Nov ini |
 | D02 | "Minggu" = Senin–Minggu. Data aplikasi: berdasarkan `deliveries.delivery_date`. Invoice lama: tanggal invoice (A01) | **Disetujui DS 2 (12 Nov 2026)** |
 | D03 | "Porsi" = qty makanan yang dimasak Nabila: 1 pcs menu = 1 porsi, 1 paket bundling = 1 porsi per komponen makanan. Minuman kolaborasi (botol) tidak dihitung porsi | **Disetujui DS 2 (12 Nov 2026)** dengan catatan: di data aplikasi bundling disimpan satu baris tanpa komponen (L06), jadi dihitung 1 porsi per paket; `item_type = kolaborasi` minuman tidak dihitung |
 | D04 | Lewat batas bayar = 4 jam setelah Kirim Tagihan, hanya untuk pesanan bayar di muka (KF 6) | Final; tidak bisa diterapkan ke invoice lama |

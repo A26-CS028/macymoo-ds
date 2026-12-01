@@ -1,6 +1,6 @@
 # Temuan dan Rekomendasi macyMOO
 
-**Status:** draf 1 Desember 2026, perlu ditinjau DS 1 dan DS 2 sebelum dipakai untuk demo dan sesi feedback dengan Nabila.
+**Status:** 1 Desember 2026, sudah disetujui DS 1 dan DS 2.
 **Sumber:** 11 invoice asli Agustus–Oktober 2026 (`docs/invoice_review_notes.md`) dan data dummy `data/dummy/*_dummy.csv` (seed 42, dipotong 15 Nov 2026 20.00 WIB) lewat `notebooks/02_pertanyaan_bisnis.ipynb` dan `notebooks/03_cek_ketepatan.ipynb`.
 **Aturan hitung:** data dictionary bagian 18 dan `docs/data_limitation_log.md` (D01–D05).
 
@@ -106,3 +106,4 @@ Semua cek di notebook 02 dan 03 lolos:
 - Diskon tidak dibagi ke menu karena tercatat per pesanan; omzet per menu adalah omzet kotor.
 - Bundling dihitung satu porsi per paket karena aplikasi menyimpannya satu baris tanpa komponen.
 - 11 invoice hanya dipakai untuk memahami struktur data, bukan untuk angka bisnis.
+- Cek ketepatan dengan data aplikasi belum bisa dijalankan: per 1 Des production hanya berisi pesanan uji (`docs/data_limitation_log.md` L09). Notebook 02 dan 03 dijalankan ulang setelah pesanan asli masuk.
