@@ -49,9 +49,9 @@ Dari 12 minggu, menu teratas berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nut
 ### Q2. Porsi per tanggal masak dan hari terpadat
 
 - 863 porsi (menu 812, bonus 26, bundling 16, item bebas 9; minuman kolaborasi tidak dihitung).
-- Rata-rata 10,5 porsi per tanggal; 8 tanggal tanpa masak.
+- Rata-rata 11,7 porsi per tanggal masak (74 tanggal); 8 hari dalam rentang 2 Sep–22 Nov tanpa masak.
 - Tanggal terpadat 18 Okt 2026 (Minggu), 31 porsi.
-- Hari rata-rata terpadat: Kamis, 15,2 porsi. Hari paling sepi: Sabtu, 7,9 porsi.
+- Hari rata-rata terpadat: Kamis, 16,6 porsi per tanggal masak. Hari paling sepi: Sabtu, 8,6 porsi.
 
 ### Q3. Diundur, dibatalkan, dan lewat batas bayar
 
