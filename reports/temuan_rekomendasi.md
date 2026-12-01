@@ -44,7 +44,7 @@ Omzet = `qty × (unit_price + Σ extra_price opsi)`, tanpa ongkir dan diskon. It
 | Lainnya | Rp1.635.000 | 5,8% | 78 |
 | **Total** | **Rp27.973.000** | | |
 
-Dari 12 minggu, menu teratas berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nutrimac 3. Wraphoria paling banyak terjual (qty), tetapi Mackster paling besar omzetnya karena harganya lebih tinggi. Total sama dengan omzet di notebook 02. Notebook belum memuat tabel per menu ini; angkanya dihitung dengan rumus yang sama dari CSV dummy.
+Dari 12 minggu, menu teratas berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nutrimac 3. Wraphoria paling banyak terjual (qty), tetapi Mackster paling besar omzetnya karena harganya lebih tinggi. Total sama dengan omzet di notebook 02. Tabel per menu dan per minggu ada di notebook 02 bagian 7.
 
 ### Q2. Porsi per tanggal masak dan hari terpadat
 
@@ -61,7 +61,7 @@ Dari 12 minggu, menu teratas berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nut
 | Dibatalkan | 27 dari 180 (15,0%) | Lewat batas bayar (9), pelanggan minta batal (7), minta refund (6) |
 | Pernah lewat batas bayar | 14 dari 129 pesanan bayar di muka yang ditagih (10,9%) | 9 tidak dibayar lalu dibatalkan; 5 tetap dibayar setelah batas |
 
-Rumus bagian 18 (`pay_timing = 'di_muka'`, batas lewat, pembayaran bersih = 0) menandai 19 pesanan, semuanya sudah dibatalkan; 10 di antaranya tidak pernah lewat batas (batal sebelum batas, atau sudah bayar lalu di-refund).
+Rumus bagian 18 (`pay_timing = 'di_muka'`, batas lewat, pembayaran bersih = 0) menandai 20 pesanan, semuanya sudah dibatalkan; 11 di antaranya tidak pernah lewat batas (batal sebelum batas, atau sudah bayar lalu di-refund).
 
 ### Q4. Tagihan terkirim tetapi belum dibayar
 
