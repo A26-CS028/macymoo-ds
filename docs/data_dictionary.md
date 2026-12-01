@@ -1,7 +1,7 @@
 # Data Dictionary macyMOO
 
 **Versi:** 1.4 · **Tanggal:** 1 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
-**Acuan skema:** `backend/migrations/001_init.sql` dan `003_admin_akun.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `71a06d5` (1 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
+**Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), dan `003_admin_akun.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `71a06d5` (1 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
 **Acuan lain:** `macymoo_Keputusan_Final.md` (KF), `erd_review_notes.md`, kesepakatan label MooLabel v0.3.
 **Database:** PostgreSQL (Neon) · 17 tabel · 104 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
 
