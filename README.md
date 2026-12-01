@@ -41,13 +41,13 @@ streamlit run streamlit/app.py          # prototipe Rekap, lokal saja
 
 ## Temuan utama
 
-Ringkasan dari `reports/temuan_rekomendasi.md` (draf 1 Des 2026). Angka di bawah dari **data dummy**, jadi hanya membuktikan rumus, bukan kondisi usaha.
+Ringkasan dari `reports/temuan_rekomendasi.md` (1 Des 2026). Angka di bawah dari **data dummy**, jadi hanya membuktikan rumus, bukan kondisi usaha.
 
 - 11 invoice asli belum cukup untuk lima pertanyaan bisnis: 10 dari satu pelanggan tetap (hanya Wraphoria), tanpa tanggal kirim dan status bayar.
 - Rumus kelima pertanyaan lolos cek ketepatan di data dummy. Omzet Rp27.973.000; Mackster terbesar (29,6%), Wraphoria terbanyak terjual. Menu teratas per minggu berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nutrimac 3.
 - Join tanpa agregasi tabel anak membuat omzet 64% lebih besar.
 - Rumus "lewat batas bayar" di data dictionary bagian 18 perlu ditambah `status = 'menunggu_pembayaran'` agar sama dengan aplikasi.
-- Berikutnya: jalankan ulang notebook 02 dan 03 dengan data aplikasi.
+- Berikutnya: jalankan ulang notebook 02 dan 03 dengan data aplikasi setelah pesanan asli masuk. Per 1 Des production baru berisi pesanan uji (L09 di `docs/data_limitation_log.md`).
 
 ## Repo terkait
 
