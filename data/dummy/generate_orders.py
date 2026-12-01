@@ -160,7 +160,8 @@ def generate(rng):
                 m = rng.choices(MENUS, MENU_WEIGHTS)[0][0]
                 add_item(dl["id"], m, "menu", "", rng.randint(1, 6 if maclab else 3), price[m])
             if maclab and rng.random() < 0.3:
-                add_item(dl["id"], 4, "bonus", "", 2, 0)  # bonus Rp0 (D05)
+                # Bonus Rp0 (D05). Seperti MacLab: menu_id kosong, nama di custom_name (001_init.sql).
+                add_item(dl["id"], None, "bonus", "Bonus Mac Bites (dummy)", 2, 0)
             if maclab and rng.random() < 0.25:
                 kind, name, p = rng.choice(MACLAB_EXTRA)
                 add_item(dl["id"], None, kind, name, rng.randint(1, 5), p)
@@ -195,7 +196,9 @@ def generate(rng):
         def cancel(t, reason):
             ev("cancelled", t, to="dibatalkan", reason=reason)
             if state["paid"]:
-                pay("refund", t + hours(rng, 2, 30), state["paid"])
+                # Refund manual (KF 8) dicatat paling lambat NOW, supaya tidak ada pesanan batal
+                # yang uangnya sudah masuk tetapi tidak punya baris refund di data yang dipotong.
+                pay("refund", min(t + hours(rng, 2, 30), NOW), state["paid"])
 
         def bill(t):
             ev("bill_sent", t)
