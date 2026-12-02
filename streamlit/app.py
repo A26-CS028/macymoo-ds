@@ -1,41 +1,84 @@
 """Prototipe Rekap omzet macyMOO (lokal saja, tidak di-deploy).
 
 Jalankan dari root repository:  streamlit run streamlit/app.py
-Sumber: data/dummy/*_dummy.csv (DATA DUMMY). Aturan omzet sama dengan
-notebooks/02_pertanyaan_bisnis.ipynb: tanpa ongkir, hanya pesanan diproses dan selesai,
-minggu Senin–Minggu dari deliveries.delivery_date. Tidak menampilkan data pribadi.
+Sumber data: data/dummy/*_dummy.csv (DATA DUMMY, bawaan) atau 4 file CSV yang diunggah di sidebar
+(ekspor tabel orders, deliveries, order_items, order_item_options dari database aplikasi, lihat README).
+Aturan omzet sama dengan notebooks/02_pertanyaan_bisnis.ipynb: tanpa ongkir, hanya pesanan diproses
+dan selesai, minggu Senin–Minggu dari deliveries.delivery_date. Tidak menampilkan data pribadi:
+hanya kolom di KOLOM yang dibaca, kolom lain di file unggahan (nama, HP, alamat, token) dibuang.
 """
+import sys
+from io import BytesIO
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # streamlit run maupun AppTest
+from rekap_data import KOLOM, MAKS_MB, baca, hitung_rekap, nama_tabel, periksa  # noqa: E402
+
 DATA = Path(__file__).resolve().parent.parent / "data" / "dummy"
+
+@st.cache_data
+def tabel_dummy() -> dict[str, pd.DataFrame]:
+    return {n: baca(DATA / f"{n}_dummy.csv", n) for n in KOLOM}
 
 
 @st.cache_data
-def load_rekap():
-    orders = pd.read_csv(DATA / "orders_dummy.csv", usecols=["id", "status"])  # tanpa kolom PII
-    deliveries = pd.read_csv(DATA / "deliveries_dummy.csv", usecols=["id", "order_id", "delivery_date", "shipping_fee"],
-                             parse_dates=["delivery_date"])
-    items = pd.read_csv(DATA / "order_items_dummy.csv")
-    opts = pd.read_csv(DATA / "order_item_options_dummy.csv")
-
-    # Agregasi tabel anak dulu agar tidak terhitung ganda: opsi → item → pengiriman.
-    opsi = opts.groupby("order_item_id")["extra_price"].sum()
-    items["total_item"] = items["qty"] * (items["unit_price"] + items["id"].map(opsi).fillna(0))
-    per_kirim = items.groupby("delivery_id")["total_item"].sum()
-
-    kirim = deliveries.assign(omzet=deliveries["id"].map(per_kirim).fillna(0).astype(int))
-    kirim["status"] = kirim["order_id"].map(orders.set_index("id")["status"])
-    return kirim
+def tabel_unggahan(isi: tuple[tuple[str, bytes], ...]) -> dict[str, pd.DataFrame]:
+    return {n: baca(BytesIO(b), n) for n, b in isi}
 
 
 st.set_page_config(page_title="Rekap macyMOO", layout="wide")
 st.title("Rekap omzet macyMOO")
-st.warning("**DATA DUMMY**: bukan pesanan asli. Prototipe lokal, tidak di-deploy.")
 
-kirim = load_rekap()
+with st.sidebar:
+    pilihan = st.radio("Sumber data", ["Data dummy (bawaan)", "Unggah CSV"])
+    unggahan = []
+    if pilihan == "Unggah CSV":
+        unggahan = st.file_uploader(
+            "4 file CSV: orders, deliveries, order_items, order_item_options",
+            type="csv", accept_multiple_files=True,
+            help="Nama file harus sama dengan nama tabel, misalnya orders.csv. Kolom lain di file diabaikan.",
+        )
+
+if pilihan == "Unggah CSV":
+    if not unggahan:
+        st.info("Unggah 4 file CSV di sidebar. Cara mengekspornya ada di README (bagian Dasbor Streamlit).")
+        st.stop()
+    per_tabel, salah = {}, []
+    for f in unggahan:
+        n = nama_tabel(f.name)
+        if n is None:
+            salah.append(f"{f.name}: nama file bukan salah satu dari {', '.join(KOLOM)}")
+        elif f.size > MAKS_MB * 1024 * 1024:
+            salah.append(f"{f.name}: lebih dari {MAKS_MB} MB")
+        else:
+            per_tabel[n] = f.getvalue()
+    kurang = [n for n in KOLOM if n not in per_tabel]
+    if kurang:
+        salah.append(f"file belum diunggah: {', '.join(kurang)}")
+    if salah:
+        st.error("Data unggahan belum bisa dipakai:\n\n" + "\n".join(f"- {s}" for s in salah))
+        st.stop()
+    try:
+        tabel = tabel_unggahan(tuple(sorted(per_tabel.items())))
+    except ValueError as e:
+        st.error(f"Data unggahan belum bisa dipakai: {e}")
+        st.stop()
+    masalah = periksa(tabel)
+    if masalah:
+        st.error("Data unggahan belum bisa dipakai:\n\n" + "\n".join(f"- {m}" for m in masalah))
+        st.stop()
+    label = "unggahan"
+    st.success(f"**DATA UNGGAHAN**: {len(tabel['orders'])} pesanan, {len(tabel['deliveries'])} pengiriman. "
+               "Data hanya diproses di komputer ini dan tidak disimpan.")
+else:
+    tabel = tabel_dummy()
+    label = "dummy"
+    st.warning("**DATA DUMMY**: bukan pesanan asli. Prototipe lokal, tidak di-deploy.")
+
+kirim = hitung_rekap(tabel)
 valid = kirim[kirim["status"].isin(["diproses", "selesai"])]
 
 lo, hi = kirim["delivery_date"].min().date(), kirim["delivery_date"].max().date()
@@ -66,4 +109,5 @@ c4.metric("Pesanan dibatalkan", semua.loc[semua["status"] == "dibatalkan", "orde
 st.bar_chart(rekap, x=rekap.columns[0], y="omzet", y_label="Omzet (Rp)")
 st.dataframe(rekap, hide_index=True, width="stretch")
 st.download_button("Unduh CSV", rekap.to_csv(index=False).encode("utf-8"),
-                   file_name=f"rekap_{periode.split()[0].lower()}_dummy.csv", mime="text/csv")
+                   file_name=f"rekap_{periode.split()[0].lower()}_{label}.csv", mime="text/csv")
+st.caption("Panel pertanyaan bisnis Q1–Q5 dengan data aplikasi asli ada di dasbor admin web: menu Rekap Keuangan.")
