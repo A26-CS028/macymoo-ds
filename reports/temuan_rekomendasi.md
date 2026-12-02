@@ -52,6 +52,7 @@ Dari 12 minggu, menu teratas berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nut
 - Rata-rata 11,7 porsi per tanggal masak (74 tanggal); 8 hari dalam rentang 2 Sep–22 Nov tanpa masak.
 - Tanggal terpadat 18 Okt 2026 (Minggu), 31 porsi.
 - Hari rata-rata terpadat: Kamis, 16,6 porsi per tanggal masak. Hari paling sepi: Sabtu, 8,6 porsi.
+- Notebook 03 merata-rata per hari kalender (hari tanpa masak = 0 porsi), jadi angkanya lebih kecil: 10,5 porsi per hari, Kamis 15,2, Sabtu 7,9. Urutan hari terpadat sama.
 
 ### Q3. Diundur, dibatalkan, dan lewat batas bayar
 
@@ -68,6 +69,7 @@ Rumus bagian 18 (`pay_timing = 'di_muka'`, batas lewat, pembayaran bersih = 0) m
 - 12 tagihan terbuka, sisa Rp2.052.000: 8 bayar setelah kirim yang belum dibayar (Rp1.832.000) dan 4 bayar di muka yang baru DP (Rp220.000).
 - Umur tagihan: 2 di bawah 1 hari, 4 antara 1–3 hari, 1 antara 3–7 hari, 5 lebih dari 7 hari (Rp383.000).
 - Angka sama dengan `outstanding` di pembanding `GET /admin/recap` (notebook 02 bagian 6).
+- Tagihan yang belum dikirim tidak masuk Q4, tetapi tampil terpisah sebagai Belum Ditagih (`unbilled`): Rp689.000, yaitu 2 pesanan bayar setelah kirim yang masih diproses (Rp512.000) dan 1 pesanan menunggu pembayaran yang tagihannya belum dikirim (Rp177.000).
 
 ### Q5. Opsi kustom paling sering
 
@@ -85,6 +87,7 @@ Semua cek di notebook 02 dan 03 lolos:
 - Satu pembatalan = satu event `cancelled`; setiap jadwal ulang memundurkan tanggal.
 - `pay_status` sama dengan status yang dihitung ulang dari `payments`; sisa tagihan pesanan Lunas tepat 0.
 - Setiap opsi milik menu itemnya; setiap item menu punya tepat satu tingkat pedas.
+- Rekap aplikasi dicek langsung (28 Nov): `GET /admin/recap` dijalankan di Postgres lokal dengan skema macymoo-fs dan data dummy. Omzet, ongkir, diskon, dibayar bersih, jumlah pesanan, dan tagihan belum terbayar (setelah FS #80) sama dengan pembanding notebook 02. Perubahan data dummy di DS #27 tidak mengubah angka-angka itu (item bonus tetap Rp0, DUMMY-0180 berstatus dibatalkan), jadi hasil ini tetap berlaku.
 
 ## Rekomendasi
 
