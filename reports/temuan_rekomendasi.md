@@ -12,7 +12,7 @@
 1. 11 invoice asli belum cukup untuk menjawab lima pertanyaan bisnis: 10 invoice dari satu pelanggan tetap dan hanya berisi Wraphoria, tanpa tanggal kirim dan tanpa status bayar.
 2. Rumus kelima pertanyaan sudah berjalan di data dummy dan lolos semua cek ketepatan (`assert` di notebook 02 dan 03).
 3. Menggabungkan tabel item, opsi, dan pengiriman tanpa agregasi dulu membuat omzet terhitung 64% lebih besar. Rekap di aplikasi dan analisis wajib mengagregasi tabel anak dulu.
-4. Rumus "lewat batas bayar" di data dictionary bagian 18 menandai pesanan yang sudah dibatalkan. Aplikasi (`isOverdue` di macymoo-fs) sudah benar; dokumennya yang perlu disamakan.
+4. Rumus awal "lewat batas bayar" di data dictionary v1.4 sempat menandai pesanan yang sudah dibatalkan; pada v1.5 sudah disamakan dengan aplikasi (`isOverdue` di macymoo-fs) dengan menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0`.
 5. Langkah terpenting berikutnya: jalankan ulang notebook dengan data aplikasi setelah pesanan nyata mulai masuk.
 
 ## Temuan dari 11 invoice asli
@@ -62,7 +62,7 @@ Dari 12 minggu, menu teratas berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nut
 | Dibatalkan | 27 dari 180 (15,0%) | Lewat batas bayar (9), pelanggan minta batal (7), minta refund (6) |
 | Pernah lewat batas bayar | 14 dari 129 pesanan bayar di muka yang ditagih (10,9%) | 9 tidak dibayar lalu dibatalkan; 5 tetap dibayar setelah batas |
 
-Rumus bagian 18 (`pay_timing = 'di_muka'`, batas lewat, pembayaran bersih = 0) menandai 20 pesanan, semuanya sudah dibatalkan; 11 di antaranya tidak pernah lewat batas (batal sebelum batas, atau sudah bayar lalu di-refund).
+Rumus awal v1.4 bagian 18 (`pay_timing = 'di_muka'`, batas lewat, pembayaran bersih = 0) menandai 20 pesanan, semuanya sudah dibatalkan; 11 di antaranya tidak pernah lewat batas (batal sebelum batas, atau sudah bayar lalu di-refund). Pada v1.5 rumus ini sudah diperbarui.
 
 ### Q4. Tagihan terkirim tetapi belum dibayar
 
@@ -99,7 +99,7 @@ Semua cek di notebook 02 dan 03 lolos:
 
 ### Untuk tim
 
-1. **Samakan rumus "lewat batas bayar" di data dictionary bagian 18 dengan aplikasi**: tambahkan `status = 'menunggu_pembayaran'`, seperti `isOverdue` di `backend/src/services/paymentDeadline.js` macymoo-fs. Perlu konfirmasi DS 2.
+1. **Rumus "lewat batas bayar" di data dictionary bagian 18 sudah disamakan dengan aplikasi** pada v1.5 (`pay_timing = 'di_muka'`, `status = 'menunggu_pembayaran'`, `invoice_sent_at + 4 jam < now()`, sama dengan `isOverdue` di `backend/src/services/paymentDeadline.js` macymoo-fs).
 2. **Pertahankan agregasi tabel anak sebelum join** di setiap query rekap baru; selisihnya 64% di data dummy.
 3. **Jalankan ulang notebook 02 dan 03 dengan ekspor data aplikasi** setelah demo 4 Des, lalu perbarui laporan ini dengan angka nyata. Kolom PII (bagian 20) tidak ikut diekspor.
 

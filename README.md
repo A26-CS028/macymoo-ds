@@ -36,7 +36,9 @@ Kamus data: `moolabel-dataset/data_dictionary.md`. Aturan label: `docs/moolabel_
 ```bash
 pip install -r requirements.txt
 python3 data/dummy/generate_orders.py   # buat ulang data/dummy/*_dummy.csv (DATA DUMMY, seed 42)
+jupyter notebook notebooks/01_wrangling.ipynb           # wrangling 11 invoice asli (butuh data/raw/ dari Drive tim)
 jupyter notebook notebooks/02_pertanyaan_bisnis.ipynb   # omzet harian, mingguan, dan per menu (Q1)
+jupyter notebook notebooks/03_cek_ketepatan.ipynb       # pertanyaan bisnis Q2-Q5 dan cek ketepatan
 streamlit run streamlit/app.py          # dasbor Rekap lokal (data dummy atau CSV unggahan)
 python3 streamlit/test_rekap_data.py    # tes baca dan periksa data dasbor
 python3 moolabel-dataset/validate.py    # periksa moolabel_v2.csv
@@ -99,7 +101,7 @@ Ringkasan dari `reports/temuan_rekomendasi.md` (1 Des 2026). Angka di bawah bera
 - 11 invoice asli belum cukup untuk lima pertanyaan bisnis: 10 dari satu pelanggan tetap dan hanya berisi Wraphoria, tanpa tanggal kirim dan status bayar.
 - Rumus kelima pertanyaan lolos cek ketepatan di data dummy. Omzet Rp27.973.000, Mackster terbesar (29,6%), Wraphoria terbanyak terjual. Menu teratas per minggu berganti-ganti: Wraphoria 5 minggu, Mackster 4, Nutrimac 3.
 - Join tanpa agregasi tabel anak membuat omzet 64% lebih besar.
-- Rumus "lewat batas bayar" di data dictionary bagian 18 perlu ditambah `status = 'menunggu_pembayaran'` agar sama dengan aplikasi.
+- Rumus "lewat batas bayar" di data dictionary bagian 18 sudah disamakan dengan aplikasi pada v1.5 dengan menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0`.
 - Berikutnya: jalankan ulang notebook 02 dan 03 dengan data aplikasi setelah pesanan asli masuk. Per 1 Des production baru berisi pesanan uji (L09 di `docs/data_limitation_log.md`).
 
 ## Repo terkait
