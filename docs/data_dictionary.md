@@ -1,6 +1,6 @@
 # Data Dictionary macyMOO
 
-**Versi:** 1.4 · **Tanggal:** 1 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
+**Versi:** 1.5 · **Tanggal:** 3 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
 **Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), dan `003_admin_akun.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `71a06d5` (1 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
 **Acuan lain:** `macymoo_Keputusan_Final.md` (KF), `erd_review_notes.md`, kesepakatan label MooLabel v0.3.
 **Database:** PostgreSQL (Neon) · 17 tabel · 104 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
@@ -263,7 +263,7 @@ Sesuai kesepakatan label v0.3 dengan AI Engineer (dikonfirmasi Nabila). Urutan s
 | Total pesanan | `SUM(total item) + SUM(deliveries.shipping_fee) − orders.discount` |
 | Pembayaran bersih | `SUM(amount dp + pelunasan) − SUM(amount refund)` |
 | Sisa tagihan | `total pesanan − pembayaran bersih` |
-| Lewat batas bayar | `pay_timing = 'di_muka'`, `invoice_sent_at + 4 jam < now()`, dan pembayaran bersih = 0 (KF 6) |
+| Lewat batas bayar | `pay_timing = 'di_muka'`, `status = 'menunggu_pembayaran'`, dan `invoice_sent_at + 4 jam < now()` (KF 6, sama dengan `isOverdue` di aplikasi) |
 | Omzet | Hanya pesanan dengan `status IN ('diproses', 'selesai')` |
 
 **Hindari hitung ganda:** agregasi `order_item_options`, `order_item_labels`, `payments`, dan `deliveries` per tabel dulu (CTE/subquery) sebelum di-join ke `orders`. Hitung pembatalan dari `orders.status = 'dibatalkan'`, bukan dari jumlah event.
@@ -324,3 +324,4 @@ Tanpa label 17,0%, multi-label 26,0%. Catatan tulisan anggota (`M##`) belum dima
 | 1.2 | 12 Nov 2026 | Menambahkan key `wa_number` (nomor WhatsApp Nabila) di `settings`, sesuai perubahan KF 12 Nov 2026 |
 | 1.3 | 13 Nov 2026 | Mengikuti `001_init.sql` commit `250911f`: nilai `orders.status`, `pay_status`, `deliveries.delivery_status`, dan `order_events` ditulis `snake_case` sama dengan OpenAPI; `event_type` menjadi 8 nilai; tambah kolom `menus.description` (92 kolom) |
 | 1.4 | 1 Des 2026 | Mengikuti migrasi `003_admin_akun.sql` (FS PR #86, commit `71a06d5`): kolom `email`, `email_verified_at`, `password_changed_at` di `admin_users`; tabel baru `admin_codes` sebagai bagian 11a (nomor bagian lain tetap, jadi rujukan bagian 17 dan 18 tidak berubah); PII admin di bagian 20 (17 tabel, 104 kolom) |
+| 1.5 | 3 Des 2026 | Menyamakan rumus lewat batas bayar di bagian 18 dengan `isOverdue` di aplikasi (`macymoo-fs`): menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0` (disetujui DS 2) |
