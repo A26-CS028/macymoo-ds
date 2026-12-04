@@ -12,6 +12,7 @@ Isinya analisis data pesanan dan pembuat dataset MooLabel.
 | `data/processed/` | Data olahan. Tidak di-commit jika berasal dari invoice asli |
 | `notebooks/` | `01_wrangling` (11 invoice asli), `02_pertanyaan_bisnis` (omzet harian dan mingguan, Q1 omzet per menu, pembanding Rekap aplikasi), `03_cek_ketepatan` (Q2 sampai Q5, masing-masing dengan cek ketepatan) |
 | `moolabel-dataset/` | Template, pembuat, validator, dan sampel cek ulang dataset MooLabel |
+| `sentimen-dataset/` | Penyiapan (`prepare.py`) dan validator dataset sentimen ulasan: data publik PRDECT-ID ditambah ulasan makanan sintetis (`sintetis_makanan.py`) |
 | `streamlit/` | Dasbor Rekap lokal (`app.py`): data dummy atau CSV unggahan dari database aplikasi. Fungsi baca dan periksa data di `rekap_data.py`, tesnya `test_rekap_data.py` |
 | `reports/` | `temuan_rekomendasi.md` |
 | `docs/` | Kamus data (`data_dictionary.md`), aturan dan keterbatasan data termasuk definisi omzet D01/D02 (`data_limitation_log.md`), pertanyaan bisnis, pemetaan kebutuhan data, kesepakatan label MooLabel, review ERD dan invoice, serta dokumentasi minggu 1 (docx dan PDF) |
@@ -31,6 +32,48 @@ Dataset lalu disalin ke [macymoo-ai](https://github.com/A26-CS028/macymoo-ai), d
 
 Kamus data: `moolabel-dataset/data_dictionary.md`. Aturan label: `docs/moolabel_label_agreement.md`.
 
+## Dataset sentimen ulasan
+
+Model tambahan tim Gen AI (sentimen ulasan positif atau negatif di halaman Moderasi Ulasan) dilatih dengan
+data publik, karena aplikasi belum punya ulasan asli (L09, L10).
+
+| Hal | Isi |
+|---|---|
+| Sumber | PRDECT-ID: Sutoyo, R. dkk. (2022). *PRDECT-ID: Indonesian Product Reviews Dataset for Emotions Classification Tasks*. Mendeley Data, V1. https://doi.org/10.17632/574v66hf2v.1 |
+| Artikel | Data in Brief 44 (2022) 108554, https://doi.org/10.1016/j.dib.2022.108554 |
+| Lisensi | CC BY 4.0 (tertera di halaman Mendeley). Artikel menyebut data dibuka "for academic and research purposes"; proyek ini adalah capstone akademik |
+| Isi asli | 5.400 ulasan produk Tokopedia dari 29 kategori (200 di antaranya Food and Drink), 2.579 positif dan 2.821 negatif, dilabeli tiga anotator |
+| File mentah | `PRDECT-ID Dataset.csv`, 1.262.177 byte, sha256 `1dfdde6b...fd92bde` (dicek `prepare.py`). Tidak di-commit; simpan di `data/raw/prdect-id.csv` |
+| Data pribadi | Menurut penulis sudah dianonimkan (tanpa nama pengguna; nama toko dan link produk tidak dibagikan). `validate.py` memeriksa ulang: 0 nomor HP, email, @mention, dan URL |
+
+Perubahan dari data asli (dicatat sesuai syarat atribusi CC BY 4.0), dibuat oleh `sentimen-dataset/prepare.py`:
+
+1. Hanya kolom `Customer Review`, `Sentiment`, dan `Category` yang dipakai. Nama produk, lokasi toko, harga, rating, dan jumlah terjual dibuang.
+2. Label `Positive` dan `Negative` menjadi `positif` dan `negatif`.
+3. 112 ulasan kembar dibuang (semuanya berlabel sama), sisa 5.288 ulasan.
+4. Dibagi train/test 80/20, bertingkat per kombinasi label dan kategori (seed 42): train 4.226 (2.031 positif, 2.195 negatif), test 1.062 (511 positif, 551 negatif). Food and Drink: 157 train, 39 test.
+
+**Tambahan data sintetis.** Model yang hanya dilatih dengan PRDECT-ID salah membaca dua kalimat uji coba
+khas makanan pesan-antar: "Pengiriman telat sejam lebih, udah dingin pas sampe" (terbaca positif) dan
+"Ga nyesel beli nutrimac, sampe rumah masih anget" (terbaca negatif). Keluhan makanan seperti itu dan
+negasi seperti "ga nyesel" jarang ada di ulasan produk e-commerce. Karena itu `sintetis_makanan.py`
+menambah **500 ulasan makanan SINTETIS buatan tim** (8,6% dari total), ditandai `source = sintetis` dan
+`category = Makanan (sintetis)`:
+
+- Kata sentimen diambil dari bank frasa per kelas; template hanya mengatur susunan kalimat dan dipakai
+  di kedua kelas, jadi susunan kalimat bukan petunjuk kelas.
+- Train 400 (200 per kelas, 10 template). Test 100 (50 per kelas) dari 5 template lain dengan susunan
+  kalimat baru dan frasa yang tidak ada di train, termasuk negasi berbeda ("ga kecewa", "nggak rugi").
+- Skor test data publik dan skor uji sintetis dilaporkan terpisah di README macymoo-ai. Kalimat uji
+  coba di atas tidak ada di dataset.
+
+Hasilnya `sentimen-dataset/output/sentimen_v1.csv` (kolom `review_id, text, label, category, source, split`;
+total 5.788 ulasan) dan disalin ke `data/sentimen/` di [macymoo-ai](https://github.com/A26-CS028/macymoo-ai).
+
+Keterbatasan: data publiknya ulasan produk e-commerce umum, bukan ulasan makanan rumahan; data makanan
+hanya sintetis, jadi skor uji domainnya mengukur pola buatan tim, bukan ulasan pelanggan asli. Hanya dua
+kelas, sehingga ulasan campuran atau netral tetap dipaksa positif atau negatif.
+
 ## Menjalankan
 
 ```bash
@@ -42,6 +85,8 @@ jupyter notebook notebooks/03_cek_ketepatan.ipynb       # pertanyaan bisnis Q2-Q
 streamlit run streamlit/app.py          # dasbor Rekap lokal (data dummy atau CSV unggahan)
 python3 streamlit/test_rekap_data.py    # tes baca dan periksa data dasbor
 python3 moolabel-dataset/validate.py    # periksa moolabel_v2.csv
+python3 sentimen-dataset/prepare.py     # dari data/raw/prdect-id.csv (unduh dulu, lihat Dataset sentimen ulasan)
+python3 sentimen-dataset/validate.py    # periksa sentimen_v1.csv
 ```
 
 ## Dasbor
