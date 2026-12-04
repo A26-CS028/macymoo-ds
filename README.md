@@ -1,7 +1,7 @@
 # macymoo-ds
 
 Repo Data Science proyek macymoo (UMKM macyourmoo), Capstone Asah 2026, Tim A26-CS028.
-Isinya analisis data pesanan dan pembuat dataset MooLabel.
+Isinya analisis data pesanan serta pembuat dataset MooLabel dan dataset sentimen ulasan.
 
 ## Isi repo
 
@@ -31,6 +31,8 @@ Versi baru dibuat sebagai file baru (`v2`, `v3`), jangan menimpa versi lama.
 Dataset lalu disalin ke [macymoo-ai](https://github.com/A26-CS028/macymoo-ai), dan README AI mencatat versi serta commit asalnya.
 
 Kamus data: `moolabel-dataset/data_dictionary.md`. Aturan label: `docs/moolabel_label_agreement.md`.
+
+Dataset klasifikasi intent MooBot (data sintetis dari template) dibuat tim Gen AI langsung di macymoo-ai (`training/buat_data_intent.py`, `data/intent/`), bukan di repo ini.
 
 ## Dataset sentimen ulasan
 
