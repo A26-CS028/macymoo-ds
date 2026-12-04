@@ -220,7 +220,7 @@ def generate(rng):
                 t += hours(rng, 0.1, 1)
                 bill(t)
                 r = rng.random()
-                if r < 0.06:  # lewat batas bayar 4 jam, Nabila memilih batal
+                if r < 0.06:  # lewat batas bayar 4 jam, pemilik UMKM memilih batal
                     cancel(t + hours(rng, 5, 20), "Lewat batas bayar (dummy)")
                     raise LewatNow
                 if r < 0.10:

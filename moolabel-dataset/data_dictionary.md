@@ -1,7 +1,7 @@
 # Dokumentasi Dataset MooLabel
 
 **Versi dataset:** v2 · **Tanggal dibuat:** 16 November 2026 (v1: 12 November 2026) · **Disusun oleh:** DS 2, Tim A26-CS028
-**Acuan:** kesepakatan label MooLabel v0.3 (`docs/moolabel_label_agreement.md`, disetujui AI Engineer, dikonfirmasi Nabila), `macymoo_Keputusan_Final.md` bagian 9.4 dan 9.6, Requirements DS 2 Minggu 1 (FR-DS2-03 s.d. 06).
+**Acuan:** kesepakatan label MooLabel v0.3 (`docs/moolabel_label_agreement.md`, disetujui AI Engineer, dikonfirmasi pemilik UMKM), `macymoo_Keputusan_Final.md` bagian 9.4 dan 9.6, Requirements DS 2 Minggu 1 (FR-DS2-03 s.d. 06).
 
 > ⚠️ **Seluruh isi dataset adalah DATA SINTETIS (dummy) buatan tim.** Tidak ada catatan pelanggan asli dan tidak ada data pribadi. Dataset ini **tidak mewakili distribusi catatan pelanggan nyata**.
 
@@ -143,8 +143,8 @@ Validator juga diuji dengan data yang sengaja dirusak (template bocor, catatan "
 - **Distribusi buatan.** Proporsi label sengaja seimbang; pada data asli, kemungkinan besar sebagian besar catatan kosong atau hanya satu permintaan.
 - **Kosakata terbatas.** Nama bahan, alergen, jam, dan penerima berasal dari daftar slot yang ditulis tim. Template test berbeda dari train, tetapi slotnya sama, sehingga model tetap bisa mengandalkan kata kunci tersebut.
 - **Gaya tulis seragam.** Semua template ditulis tim DS; catatan tulisan anggota lain diperlukan untuk menambah keragaman gaya.
-- **Catatan ambigu dibuang** (aturan 5), padahal pelanggan asli bisa menulis seperti itu; penanganannya diserahkan ke backend/Nabila.
-- **Label dikonfirmasi Nabila pada 13 November 2026** (kesepakatan v0.3); daftar dan definisi label tidak berubah dari v0.2.
+- **Catatan ambigu dibuang** (aturan 5), padahal pelanggan asli bisa menulis seperti itu; penanganannya diserahkan ke backend/pemilik UMKM.
+- **Label dikonfirmasi pemilik UMKM pada 13 November 2026** (kesepakatan v0.3); daftar dan definisi label tidak berubah dari v0.2.
 
 ## 12. Riwayat versi
 

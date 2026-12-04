@@ -32,7 +32,7 @@ Rencana data menurut KF 9.5: analisis memakai **11 invoice asli (dianonimkan) da
 
 ## Q2. Berapa porsi per tanggal masak, dan hari apa paling padat? — ⚠️
 
-- **Tujuan:** perencanaan kapasitas. Nabila memasak sendiri dan kapasitasnya tidak tetap (KF 1).
+- **Tujuan:** perencanaan kapasitas. Pemilik UMKM memasak sendiri dan kapasitasnya tidak tetap (KF 1).
 - **Metrik:** total porsi per tanggal masak, rata-rata porsi per hari dalam seminggu, dan hari tersibuk.
 - **Definisi:** tanggal masak = `deliveries.delivery_date` (A07). Porsi mengikuti D03 dan D05.
 - **Kolom:** tanggal kirim per pengiriman, item, qty, satuan.
@@ -48,7 +48,7 @@ Rencana data menurut KF 9.5: analisis memakai **11 invoice asli (dianonimkan) da
 - **Tujuan:** memahami gangguan operasional dan risiko pembayaran.
 - **Metrik:** jumlah dan persentase pesanan dijadwal ulang, Dibatalkan, dan lewat batas bayar; distribusi alasan.
 - **Definisi (KF 6, Final):**
-  - Batas bayar = 4 jam setelah Nabila menekan Kirim Tagihan (`orders.invoice_sent_at`). **Hanya untuk pesanan `pay_timing = di_muka`.** Lewat batas hanya menjadi tanda, bukan batal otomatis; dihitung saat query (KF 11).
+  - Batas bayar = 4 jam setelah pemilik UMKM menekan Kirim Tagihan (`orders.invoice_sent_at`). **Hanya untuk pesanan `pay_timing = di_muka`.** Lewat batas hanya menjadi tanda, bukan batal otomatis; dihitung saat query (KF 11).
   - Jadwal ulang dan pembatalan dicatat beserta alasannya di riwayat (`order_events`).
 - **Keterbatasan invoice:** invoice tidak memuat status, riwayat, alasan, maupun waktu kirim tagihan. Sumber datanya adalah tabel `orders`, `order_events`, dan `payments` di aplikasi, atau data dummy.
 
@@ -73,6 +73,6 @@ Rencana data menurut KF 9.5: analisis memakai **11 invoice asli (dianonimkan) da
   | Mac Bites | tingkat pedas; tambah keju; ayam dada/paha |
 
   - Tingkat pedas: light, medium, spicy.
-  - Tambah keju: +Rp3.000. Selisih ayam paha vs dada mengikuti harga pasar (diatur Nabila).
+  - Tambah keju: +Rp3.000. Selisih ayam paha vs dada mengikuti harga pasar (diatur pemilik UMKM).
 
 - **Keterbatasan invoice:** **tidak ada satu pun catatan atau opsi kustom di 11 invoice.** Pertanyaan ini tidak boleh dijawab dengan angka dari invoice. Sumber datanya adalah `order_item_options` + `menu_options` setelah aplikasi berjalan, atau data dummy (dilabeli sebagai dummy).

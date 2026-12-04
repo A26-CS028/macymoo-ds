@@ -1,6 +1,6 @@
 # Kesepakatan Label MooLabel
 
-**Status:** v0.3, disetujui AI Engineer (Rio) · dikonfirmasi Nabila (13 November 2026)
+**Status:** v0.3, disetujui AI Engineer (Rio) · dikonfirmasi pemilik UMKM (13 November 2026)
 **Tanggal:** 10 November 2026 · **Disusun oleh:** Daffa (DS 2), direvisi bersama AI Engineer, Tim A26-CS028
 **Acuan:** `macymoo_Keputusan_Final.md` bagian 9.4 dan 9.6, Requirements DS 2 (FR-DS2-03 sampai 05)
 
@@ -51,7 +51,7 @@ MooLabel membaca **catatan bebas** pelanggan (`order_items.note`) dan menandai p
 1. **Satu permintaan, satu label.** Catatan dengan beberapa permintaan diberi beberapa label.
 2. **Label mengikuti isi permintaan, bukan alasannya.** "jangan pakai mentega, lagi diet" diberi `kurangi_bahan`; "lagi diet" saja tidak berlabel.
 3. **Pilihan varian tidak diberi label.** Tingkat pedas (light, medium, spicy) dan jenis ayam (dada, paha) ditangani opsi dan backend.
-4. **Penambahan atau penghilangan bahan selalu diberi label**, walaupun bahannya punya opsi di form. Jika tidak cocok dengan opsi yang dipilih, backend yang menandai agar Nabila mengecek (termasuk konfirmasi harga tambah keju).
+4. **Penambahan atau penghilangan bahan selalu diberi label**, walaupun bahannya punya opsi di form. Jika tidak cocok dengan opsi yang dipilih, backend yang menandai agar pemilik UMKM mengecek (termasuk konfirmasi harga tambah keju).
 5. **Tambah dan kurangi untuk bahan yang sama dalam satu catatan dianggap ambigu** dan dikeluarkan dari dataset (contoh A15). Tambah dan kurangi untuk bahan yang berbeda sah diberi dua label (contoh A14).
 6. **Catatan kosong atau "-"** tidak dikirim ke model dan tidak masuk dataset.
 7. **Tidak ada data pribadi** (nama, nomor HP, alamat nyata) dalam catatan.
@@ -149,10 +149,10 @@ Seluruh data dibuat tim, sehingga skor evaluasi apa pun akan lebih optimis darip
 | Batas label, aturan anotasi, kasus ambigu | Disetujui |
 | Format CSV dan path | Disetujui |
 | Target komposisi dan validasi | Disetujui |
-| Persetujuan Nabila | **Dikonfirmasi Nabila 13 November 2026** |
+| Persetujuan pemilik UMKM | **Dikonfirmasi pemilik UMKM 13 November 2026** |
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 0.1 | 10 Nov 2026 | Draf awal dari contoh Keputusan Final |
 | 0.2 | 10 Nov 2026 | Prinsip label dari teks saja; definisi `alergi` dipersempit (A9 diubah); tambah tabel batas label dan kasus A11–A15; aturan 5 dipersempit ke bahan yang sama; `template_id` `M##` untuk tulisan anggota; satu file per versi dengan kolom `split`; tanpa kolom penanda sumber; target komposisi sekitar 470 catatan; aturan `validate.py`; bagian keterbatasan |
-| 0.3 | 13 Nov 2026 | Status persetujuan diperbarui: dikonfirmasi Nabila 13 November 2026. Daftar 8 label, definisi, dan aturan anotasi sama dengan v0.2 |
+| 0.3 | 13 Nov 2026 | Status persetujuan diperbarui: dikonfirmasi pemilik UMKM 13 November 2026. Daftar 8 label, definisi, dan aturan anotasi sama dengan v0.2 |

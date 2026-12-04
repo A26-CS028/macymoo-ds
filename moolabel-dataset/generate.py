@@ -1,7 +1,7 @@
 """Pembuat dataset MooLabel v2 (DS 2, Minggu 2).
 
 SELURUH CATATAN ADALAH DATA SINTETIS buatan tim, bukan catatan pelanggan asli.
-Acuan aturan: docs/moolabel_label_agreement.md v0.3 (disetujui AI Engineer, dikonfirmasi Nabila).
+Acuan aturan: docs/moolabel_label_agreement.md v0.3 (disetujui AI Engineer, dikonfirmasi pemilik UMKM).
 
 - Train/test dipisah per template: satu template_id hanya ada di satu split.
 - Catatan tulisan anggota (template_id M01, M02, ...) dibaca dari
