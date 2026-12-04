@@ -1,4 +1,4 @@
-"""Periksa dataset sentimen v1: label, sumber, kebocoran train/test, keseimbangan, data pribadi.
+"""Periksa dataset sentimen v2: label, sumber, kebocoran train/test, keseimbangan, data pribadi.
 
 Jalankan dari root repository:  python3 sentimen-dataset/validate.py
 Keluar dengan kode 1 bila ada yang GAGAL.
@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent / "output" / "sentimen_v1.csv"
+DATA = Path(__file__).resolve().parent / "output" / "sentimen_v2.csv"
 with open(DATA, encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 

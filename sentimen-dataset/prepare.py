@@ -1,4 +1,4 @@
-"""Siapkan dataset sentimen ulasan v1 dari PRDECT-ID (data publik, CC BY 4.0).
+"""Siapkan dataset sentimen ulasan v2 dari PRDECT-ID (data publik, CC BY 4.0).
 
 Sumber: Sutoyo, R. dkk. (2022). PRDECT-ID: Indonesian Product Reviews Dataset for Emotions
 Classification Tasks. Mendeley Data, V1. https://doi.org/10.17632/574v66hf2v.1 (lisensi CC BY 4.0).
@@ -28,11 +28,11 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # juga saat dijalankan dengan python -I
-from sintetis_makanan import buat as buat_sintetis  # noqa: E402
+from sintetis_makanan import buat as buat_sintetis, buat_tambahan  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT.parent / "data" / "raw" / "prdect-id.csv"
-OUT = ROOT / "output" / "sentimen_v1.csv"
+OUT = ROOT / "output" / "sentimen_v2.csv"
 # sha256 file "PRDECT-ID Dataset.csv" menurut API Mendeley (dicek 4 Des 2026)
 SHA256 = "1dfdde6bb169ad57aab4211ecf45a75a4111b774ab43932f6d39c349bfd92bde"
 LABEL = {"Positive": "positif", "Negative": "negatif"}
@@ -67,7 +67,10 @@ def main():
         for i, r in enumerate(anggota):
             r["split"] = "test" if i < n_test else "train"
 
-    sintetis = [r for r in buat_sintetis() if r["text"].lower() not in seen]
+    sintetis = buat_sintetis()
+    sudah = seen | {r["text"].lower() for r in sintetis}
+    sintetis += [r for r in buat_tambahan() if r["text"].lower() not in sudah]
+    sintetis = [r for r in sintetis if r["text"].lower() not in seen]
     hasil = sorted(bersih + sintetis, key=lambda r: (r["split"] != "train", r["source"], r["category"], r["label"], r["text"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as f:

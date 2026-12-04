@@ -61,6 +61,26 @@ POLA = {
 }
 LABELS = ["positif", "negatif"]
 
+# Tambahan v2 (hanya train): pujian berbentuk negasi dan slang yang dibaca negatif oleh model v1, misalnya
+# "gokil rasanya" (temuan demo 5 Des 2026). Kata slang yang sama dipakai juga di keluhan, supaya model
+# tidak menganggap "gokil" atau "parah" selalu positif.
+TAMBAHAN = {
+    "positif": [
+        "gokil", "gokil enaknya", "gokil sih rasanya", "enak parah", "parah enaknya", "gila enak banget",
+        "ga ada obat", "ga ada lawan", "mantul", "pecah rasanya", "maknyus", "endes banget", "nampol",
+        "tidak mengecewakan", "ga mengecewakan", "ga pernah ngecewain", "ga pernah gagal", "gak bikin kecewa",
+        "sausnya banyak", "sausnya melimpah", "pedasnya pas", "pas di lidah", "cocok banget di lidah",
+        "ga nyangka enaknya", "bikin doyan", "kejunya kerasa", "porsinya banyak",
+    ],
+    "negatif": [
+        "gokil lamanya", "gokil mahalnya", "parah dinginnya", "parah sih lamanya", "gila asin banget",
+        "mengecewakan", "sangat mengecewakan", "sering gagal", "bikin kecewa", "sausnya dikit", "sausnya pelit",
+        "pedasnya kebangetan", "ga pas di lidah", "ga cocok di lidah", "ga nyangka seburuk ini",
+        "ga ada rasanya", "kejunya ga kerasa", "porsinya dikit", "zonk", "ga nampol",
+    ],
+}
+PER_FRASA = 6  # variasi susunan kalimat per frasa
+
 
 def buat() -> list[dict]:
     """Baris {text, label, category, source, split}; template_id dipakai untuk memisah split."""
@@ -89,4 +109,22 @@ def buat() -> list[dict]:
                     dapat += 1
                 if dapat < BARIS[split]:
                     raise SystemExit(f"pola '{pola}' ({label}, {split}) hanya {dapat} baris unik")
+    return rows
+
+
+def buat_tambahan() -> list[dict]:
+    """Baris v2, train saja. Acak sendiri, jadi baris dan data uji v1 tidak berubah."""
+    rng = random.Random(SEED + 1)
+    pola = ["{f}", "{f} {menu}{tanda}", "{menu} {f}{tanda}", "{f} {kak}{tanda}", "jujur {f}{tanda}",
+            "pesan {menu} kemarin, {f}{tanda}", "{f}, {tutup}{tanda}", "{orang} bilang {f}{tanda}", "rasanya {f}{tanda}"]
+    rows, seen = [], set()
+    for label in LABELS:
+        for f in TAMBAHAN[label]:
+            for p in ["{f}"] + rng.sample(pola[1:], PER_FRASA - 1):
+                isi = {k: rng.choice(v) for k, v in SLOTS.items()} | {"f": f, "tutup": rng.choice(PENUTUP[label])}
+                teks = " ".join(p.format(**isi).split()).replace(" !", "!").replace(" .", ".")
+                if teks.lower() not in seen:
+                    seen.add(teks.lower())
+                    rows.append({"text": teks, "label": label, "category": "Makanan (sintetis)",
+                                 "source": "sintetis", "split": "train"})
     return rows

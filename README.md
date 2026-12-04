@@ -60,7 +60,9 @@ Model yang hanya dilatih dengan PRDECT-ID salah membaca dua kalimat uji coba kha
 
 Kata sentimen diambil dari bank frasa per kelas. Template hanya mengatur susunan kalimat dan dipakai di kedua kelas, sehingga model tidak bisa menebak kelas dari susunan kalimatnya. Train berisi 400 ulasan (200 per kelas, 10 template). Test berisi 100 ulasan (50 per kelas) dari 5 template lain, dengan susunan kalimat dan frasa yang tidak ada di train, termasuk negasi seperti "ga kecewa" dan "nggak rugi". README macymoo-ai melaporkan skor test data publik dan skor uji sintetis secara terpisah. Dua kalimat uji coba di atas tidak ada di dataset.
 
-Hasilnya `sentimen-dataset/output/sentimen_v1.csv` (kolom `review_id, text, label, category, source, split`; total 5.788 ulasan), yang disalin ke `data/sentimen/` di [macymoo-ai](https://github.com/A26-CS028/macymoo-ai).
+**Tambahan v2 (5 Des 2026).** Saat demo ke advisor, ulasan "gokil rasanya" terbaca negatif. `buat_tambahan()` menambah 280 ulasan sintetis ke train saja: pujian berbentuk negasi dan slang ("tidak mengecewakan", "enak parah", "gokil"), beserta keluhan dengan slang yang sama ("gokil lamanya") supaya slang tidak otomatis dianggap pujian. Data uji sama persis dengan v1. Total sintetis menjadi 780 (12,9%).
+
+Hasilnya `sentimen-dataset/output/sentimen_v2.csv` (kolom `review_id, text, label, category, source, split`; total 6.068 ulasan), yang disalin ke `data/sentimen/` di [macymoo-ai](https://github.com/A26-CS028/macymoo-ai). `sentimen_v1.csv` tetap disimpan.
 
 Keterbatasan: data publiknya ulasan produk e-commerce umum, dan ulasan makanannya buatan tim, jadi skor uji sintetis mengukur pola yang dibuat tim sendiri. Model hanya mengenal dua kelas, sehingga ulasan campuran atau netral tetap dipaksa menjadi positif atau negatif.
 
@@ -76,7 +78,7 @@ streamlit run streamlit/app.py          # dasbor Rekap lokal (data dummy atau CS
 python3 streamlit/test_rekap_data.py    # tes baca dan periksa data dasbor
 python3 moolabel-dataset/validate.py    # periksa moolabel_v2.csv
 python3 sentimen-dataset/prepare.py     # dari data/raw/prdect-id.csv (unduh dulu, lihat Dataset sentimen ulasan)
-python3 sentimen-dataset/validate.py    # periksa sentimen_v1.csv
+python3 sentimen-dataset/validate.py    # periksa sentimen_v2.csv
 ```
 
 ## Dasbor
