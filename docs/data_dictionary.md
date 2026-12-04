@@ -27,11 +27,11 @@ Daftar menu yang dijual.
 | Table | Field | Data type | Description | Example/constraint | Source/relationship | Notes |
 |---|---|---|---|---|---|---|
 | menus | `id` | INTEGER | Identitas menu | PK, identity | Sistem | |
-| menus | `name` | TEXT | Nama menu | NOT NULL. Mis. `Mackster`, `Nutrimac`, `Wraphoria`, `Mac Bites` | Nabila (Kelola menu) | Tidak UNIQUE; nama tidak disalin ke `order_items` (T16) |
-| menus | `description` | TEXT | Deskripsi menu | Opsional; maks. 300 karakter (validasi API) | Nabila (Kelola menu) | |
-| menus | `price` | INTEGER | Harga dasar saat ini (Rp) | NOT NULL, CHECK ≥ 0. Mis. `35000` | Nabila | Harga saat pesan disalin ke `order_items.unit_price` |
+| menus | `name` | TEXT | Nama menu | NOT NULL. Mis. `Mackster`, `Nutrimac`, `Wraphoria`, `Mac Bites` | Pemilik UMKM (Kelola menu) | Tidak UNIQUE; nama tidak disalin ke `order_items` (T16) |
+| menus | `description` | TEXT | Deskripsi menu | Opsional; maks. 300 karakter (validasi API) | Pemilik UMKM (Kelola menu) | |
+| menus | `price` | INTEGER | Harga dasar saat ini (Rp) | NOT NULL, CHECK ≥ 0. Mis. `35000` | Pemilik UMKM | Harga saat pesan disalin ke `order_items.unit_price` |
 | menus | `photo_url` | TEXT | URL foto menu | Opsional | Vercel Blob | |
-| menus | `is_available` | BOOLEAN | Status tersedia/habis | NOT NULL, DEFAULT `true` | Nabila | |
+| menus | `is_available` | BOOLEAN | Status tersedia/habis | NOT NULL, DEFAULT `true` | Pemilik UMKM | |
 
 ## 2. menu_options
 
@@ -41,9 +41,9 @@ Opsi kustom per menu dan harga tambahannya.
 |---|---|---|---|---|---|---|
 | menu_options | `id` | INTEGER | Identitas opsi | PK, identity | Sistem | |
 | menu_options | `menu_id` | INTEGER | Menu pemilik opsi | FK → `menus.id`, NOT NULL | 1 menu : N opsi | |
-| menu_options | `option_group` | TEXT | Kelompok opsi | Mis. `pedas`, `keju`, `ayam`, `tanpa_makaroni`, `tanpa_brokoli` | Nabila | Tanpa CHECK; divalidasi backend (Joi). Dipakai pertanyaan bisnis 5 |
-| menu_options | `name` | TEXT | Nama opsi | NOT NULL. Mis. `Light`, `Medium`, `Spicy`, `Tambah keju`, `Ayam paha` (sama dengan seed macymoo-fs) | Nabila | |
-| menu_options | `extra_price` | INTEGER | Harga tambahan saat ini (Rp) | NOT NULL, DEFAULT 0, CHECK ≥ 0. Mis. `3000` (tambah keju) | Nabila | Harga paha mengikuti harga pasar (KF 7) |
+| menu_options | `option_group` | TEXT | Kelompok opsi | Mis. `pedas`, `keju`, `ayam`, `tanpa_makaroni`, `tanpa_brokoli` | Pemilik UMKM | Tanpa CHECK; divalidasi backend (Joi). Dipakai pertanyaan bisnis 5 |
+| menu_options | `name` | TEXT | Nama opsi | NOT NULL. Mis. `Light`, `Medium`, `Spicy`, `Tambah keju`, `Ayam paha` (sama dengan seed macymoo-fs) | Pemilik UMKM | |
+| menu_options | `extra_price` | INTEGER | Harga tambahan saat ini (Rp) | NOT NULL, DEFAULT 0, CHECK ≥ 0. Mis. `3000` (tambah keju) | Pemilik UMKM | Harga paha mengikuti harga pasar (KF 7) |
 
 ## 3. orders
 
@@ -56,13 +56,13 @@ Satu baris per pesanan.
 | orders | `customer_name` | TEXT | Nama pelanggan | Opsional | Form / MacLab | **PII**. NULL setelah Anonimkan |
 | orders | `phone` | TEXT | Nomor HP pelanggan | Opsional, ber-index | Form / MacLab | **PII**. NULL setelah Anonimkan |
 | orders | `source` | TEXT | Asal pesanan | NOT NULL, CHECK `web_form`, `admin_form` | Backend | `admin_form` = MacLab |
-| orders | `status` | TEXT | Status pesanan | NOT NULL, DEFAULT `menunggu_konfirmasi`, CHECK `menunggu_konfirmasi`, `menunggu_pembayaran`, `diproses`, `selesai`, `dibatalkan` | Backend / Nabila | Omzet hanya dari `diproses` dan `selesai` |
-| orders | `pay_timing` | TEXT | Pilihan waktu bayar | NOT NULL, DEFAULT `di_muka`, CHECK `di_muka`, `setelah_kirim` | Form / Nabila | KF 4 |
+| orders | `status` | TEXT | Status pesanan | NOT NULL, DEFAULT `menunggu_konfirmasi`, CHECK `menunggu_konfirmasi`, `menunggu_pembayaran`, `diproses`, `selesai`, `dibatalkan` | Backend / pemilik UMKM | Omzet hanya dari `diproses` dan `selesai` |
+| orders | `pay_timing` | TEXT | Pilihan waktu bayar | NOT NULL, DEFAULT `di_muka`, CHECK `di_muka`, `setelah_kirim` | Form / pemilik UMKM | KF 4 |
 | orders | `pay_status` | TEXT | Status bayar (ringkasan) | NOT NULL, DEFAULT `belum_bayar`, CHECK `belum_bayar`, `dp`, `lunas`, `dikembalikan` | Backend | Sumber kebenaran tetap `payments` |
-| orders | `discount` | INTEGER | Potongan harga pesanan (Rp) | NOT NULL, DEFAULT 0, CHECK ≥ 0 | Nabila | |
+| orders | `discount` | INTEGER | Potongan harga pesanan (Rp) | NOT NULL, DEFAULT 0, CHECK ≥ 0 | Pemilik UMKM | |
 | orders | `public_token` | TEXT | Token link status/tagihan publik | NOT NULL, UNIQUE | Backend (acak panjang) | Jangan ditampilkan di analisis |
 | orders | `invoice_sent_at` | TIMESTAMPTZ | Waktu tombol Kirim Tagihan ditekan | Opsional | Backend | Awal hitungan batas bayar 4 jam |
-| orders | `created_at` | TIMESTAMPTZ | Waktu pesanan dibuat | NOT NULL, DEFAULT now() | Sistem | Dipakai sebagai tanggal pesanan. Pesanan MacLab = waktu input Nabila |
+| orders | `created_at` | TIMESTAMPTZ | Waktu pesanan dibuat | NOT NULL, DEFAULT now() | Sistem | Dipakai sebagai tanggal pesanan. Pesanan MacLab = waktu input pemilik UMKM |
 
 ## 4. deliveries
 
@@ -72,11 +72,11 @@ Pengiriman per pesanan; satu pesanan bisa punya beberapa pengiriman.
 |---|---|---|---|---|---|---|
 | deliveries | `id` | INTEGER | Identitas pengiriman | PK, identity | Sistem | |
 | deliveries | `order_id` | INTEGER | Pesanan pemilik | FK → `orders.id`, NOT NULL | 1 pesanan : N pengiriman | |
-| deliveries | `delivery_date` | DATE | Tanggal kirim / tanggal masak | NOT NULL | Form / Nabila | Dasar pertanyaan bisnis 1–2 |
+| deliveries | `delivery_date` | DATE | Tanggal kirim / tanggal masak | NOT NULL | Form / pemilik UMKM | Dasar pertanyaan bisnis 1–2 |
 | deliveries | `method` | TEXT | Cara antar | NOT NULL, CHECK `antar_nabila`, `ambil_sendiri` | Form | |
 | deliveries | `address` | TEXT | Alamat antar | Opsional (kosong untuk ambil sendiri) | Form | **PII**. NULL setelah Anonimkan |
-| deliveries | `shipping_fee` | INTEGER | Ongkir pengiriman ini (Rp) | NOT NULL, DEFAULT 0, CHECK ≥ 0 | Nabila | Satu-satunya tempat ongkir. `ambil_sendiri` = 0 |
-| deliveries | `delivery_status` | TEXT | Status kirim | NOT NULL, DEFAULT `dijadwalkan`, CHECK `dijadwalkan`, `terkirim` | Nabila | |
+| deliveries | `shipping_fee` | INTEGER | Ongkir pengiriman ini (Rp) | NOT NULL, DEFAULT 0, CHECK ≥ 0 | Pemilik UMKM | Satu-satunya tempat ongkir. `ambil_sendiri` = 0 |
+| deliveries | `delivery_status` | TEXT | Status kirim | NOT NULL, DEFAULT `dijadwalkan`, CHECK `dijadwalkan`, `terkirim` | Pemilik UMKM | |
 | deliveries | `delivered_at` | TIMESTAMPTZ | Waktu terkirim | Opsional | Backend | |
 
 ## 5. order_items
@@ -124,10 +124,10 @@ Pembayaran per pesanan: DP, pelunasan, refund.
 |---|---|---|---|---|---|---|
 | payments | `id` | INTEGER | Identitas pembayaran | PK, identity | Sistem | |
 | payments | `order_id` | INTEGER | Pesanan yang dibayar | FK → `orders.id`, NOT NULL | 1 pesanan : N pembayaran | |
-| payments | `type` | TEXT | Jenis pembayaran | NOT NULL, CHECK `dp`, `pelunasan`, `refund` | Nabila | |
-| payments | `method` | TEXT | Metode bayar | NOT NULL, CHECK `qris`, `transfer`, `tunai` | Nabila | |
-| payments | `amount` | INTEGER | Nominal (Rp) | NOT NULL, CHECK > 0 | Nabila | Selalu positif; arah dari `type` |
-| payments | `paid_at` | TIMESTAMPTZ | Waktu bayar | NOT NULL, DEFAULT now() | Nabila / sistem | |
+| payments | `type` | TEXT | Jenis pembayaran | NOT NULL, CHECK `dp`, `pelunasan`, `refund` | Pemilik UMKM | |
+| payments | `method` | TEXT | Metode bayar | NOT NULL, CHECK `qris`, `transfer`, `tunai` | Pemilik UMKM | |
+| payments | `amount` | INTEGER | Nominal (Rp) | NOT NULL, CHECK > 0 | Pemilik UMKM | Selalu positif; arah dari `type` |
+| payments | `paid_at` | TIMESTAMPTZ | Waktu bayar | NOT NULL, DEFAULT now() | Pemilik UMKM / sistem | |
 
 ## 9. invoices
 
@@ -154,7 +154,7 @@ Satu review per pesanan.
 | reviews | `token` | TEXT | Token tautan review | NOT NULL, UNIQUE | Backend | Hangus setelah review terkirim |
 | reviews | `token_expires_at` | TIMESTAMPTZ | Batas berlaku token | NOT NULL | Backend | 7 hari (KF 9.3) |
 | reviews | `created_at` | TIMESTAMPTZ | Waktu tautan dibuat | NOT NULL, DEFAULT now() | Sistem | |
-| reviews | `moderation_status` | TEXT | Status moderasi | NOT NULL, DEFAULT `pending`, CHECK `pending`, `approved`, `rejected` | Nabila | Hanya `approved` tampil di landing page |
+| reviews | `moderation_status` | TEXT | Status moderasi | NOT NULL, DEFAULT `pending`, CHECK `pending`, `approved`, `rejected` | Pemilik UMKM | Hanya `approved` tampil di landing page |
 
 ## 11. admin_users
 
@@ -198,7 +198,7 @@ Riwayat kejadian pesanan.
 | order_events | `to_status` | TEXT | Status sesudah | CHECK lima status pesanan | Backend | |
 | order_events | `old_date` | DATE | Tanggal kirim lama | Opsional | Backend | Untuk `rescheduled` |
 | order_events | `new_date` | DATE | Tanggal kirim baru | Opsional | Backend | Untuk `rescheduled` |
-| order_events | `reason` | TEXT | Alasan | Opsional | Nabila | Alasan jadwal ulang / batal |
+| order_events | `reason` | TEXT | Alasan | Opsional | Pemilik UMKM | Alasan jadwal ulang / batal |
 | order_events | `created_at` | TIMESTAMPTZ | Waktu event | NOT NULL, DEFAULT now() | Sistem | |
 
 Lewat batas bayar tidak dicatat sebagai event; dihitung dari `orders.invoice_sent_at` saat dibaca.
@@ -208,16 +208,16 @@ Lewat batas bayar tidak dicatat sebagai event; dihitung dari `orders.invoice_sen
 | Table | Field | Data type | Description | Example/constraint | Source/relationship | Notes |
 |---|---|---|---|---|---|---|
 | closed_dates | `id` | INTEGER | Identitas | PK, identity | Sistem | |
-| closed_dates | `closed_date` | DATE | Tanggal tutup (tidak menerima kirim) | NOT NULL, UNIQUE | Nabila | Tanggal Nabila tidak bisa masak |
-| closed_dates | `reason` | TEXT | Alasan tutup | Opsional | Nabila | |
+| closed_dates | `closed_date` | DATE | Tanggal tutup (tidak menerima kirim) | NOT NULL, UNIQUE | Pemilik UMKM | Tanggal pemilik UMKM tidak bisa masak |
+| closed_dates | `reason` | TEXT | Alasan tutup | Opsional | Pemilik UMKM | |
 
 ## 14. settings
 
 | Table | Field | Data type | Description | Example/constraint | Source/relationship | Notes |
 |---|---|---|---|---|---|---|
-| settings | `key` | TEXT | Nama pengaturan | PK | Nabila / sistem | Mis. info rekening, QRIS, `wa_number` |
-| settings | `value` | TEXT | Nilai pengaturan | Opsional | Nabila | |
-| settings | key `wa_number` | TEXT (di `value`) | Nomor WhatsApp Macyourmoo, tujuan tombol Kabari Macyourmoo (`wa_link` di `POST /orders` dan `GET /orders/status/{token}`) dan tombol WhatsApp di MooBot (`wa_link` di `GET /contact`) | `6281234567890`; hanya angka, pola `^62[0-9]{8,13}$` (divalidasi API) | Nabila lewat `PUT /admin/settings` | Belum diisi → `wa_link` `null` dan tombol disembunyikan. Boleh tampil publik; bukan PII pelanggan (KF 8, 12 Nov 2026) |
+| settings | `key` | TEXT | Nama pengaturan | PK | Pemilik UMKM / sistem | Mis. info rekening, QRIS, `wa_number` |
+| settings | `value` | TEXT | Nilai pengaturan | Opsional | Pemilik UMKM | |
+| settings | key `wa_number` | TEXT (di `value`) | Nomor WhatsApp Macyourmoo, tujuan tombol Kabari Macyourmoo (`wa_link` di `POST /orders` dan `GET /orders/status/{token}`) dan tombol WhatsApp di MooBot (`wa_link` di `GET /contact`) | `6281234567890`; hanya angka, pola `^62[0-9]{8,13}$` (divalidasi API) | Pemilik UMKM lewat `PUT /admin/settings` | Belum diisi → `wa_link` `null` dan tombol disembunyikan. Boleh tampil publik; bukan PII pelanggan (KF 8, 12 Nov 2026) |
 
 ## 15. chat_logs
 
@@ -242,7 +242,7 @@ Bukan data bisnis; tidak dipakai untuk analisis.
 
 ## 17. Nilai label MooLabel (`order_item_labels.label`)
 
-Sesuai kesepakatan label v0.3 dengan AI Engineer (dikonfirmasi Nabila). Urutan sama dengan kolom biner di dataset.
+Sesuai kesepakatan label v0.3 dengan AI Engineer (dikonfirmasi pemilik UMKM). Urutan sama dengan kolom biner di dataset.
 
 | No | Label | Definisi |
 |---|---|---|
@@ -321,7 +321,7 @@ Tanpa label 17,0%, multi-label 26,0%. Catatan tulisan anggota (`M##`) belum dima
 |---|---|---|
 | 1.0 | 12 Nov 2026 | Disusun ulang dari `001_init.sql` commit `8b21e0e` (16 tabel, 91 kolom); menambahkan nilai label MooLabel v0.2, rumus, pemetaan pertanyaan bisnis, dan PII |
 | 1.1 | 12 Nov 2026 | Menambahkan bagian 22: kamus kolom dan jumlah dataset MooLabel v1 |
-| 1.2 | 12 Nov 2026 | Menambahkan key `wa_number` (nomor WhatsApp Nabila) di `settings`, sesuai perubahan KF 12 Nov 2026 |
+| 1.2 | 12 Nov 2026 | Menambahkan key `wa_number` (nomor WhatsApp pemilik UMKM) di `settings`, sesuai perubahan KF 12 Nov 2026 |
 | 1.3 | 13 Nov 2026 | Mengikuti `001_init.sql` commit `250911f`: nilai `orders.status`, `pay_status`, `deliveries.delivery_status`, dan `order_events` ditulis `snake_case` sama dengan OpenAPI; `event_type` menjadi 8 nilai; tambah kolom `menus.description` (92 kolom) |
 | 1.4 | 1 Des 2026 | Mengikuti migrasi `003_admin_akun.sql` (FS PR #86, commit `71a06d5`): kolom `email`, `email_verified_at`, `password_changed_at` di `admin_users`; tabel baru `admin_codes` sebagai bagian 11a (nomor bagian lain tetap, jadi rujukan bagian 17 dan 18 tidak berubah); PII admin di bagian 20 (17 tabel, 104 kolom) |
 | 1.5 | 3 Des 2026 | Menyamakan rumus lewat batas bayar di bagian 18 dengan `isOverdue` di aplikasi (`macymoo-fs`): menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0` (disetujui DS 2) |
