@@ -91,7 +91,7 @@ Semua cek di notebook 02 dan 03 lolos:
 
 ## Rekomendasi
 
-### Untuk Nabila
+### Untuk pemilik UMKM
 
 1. **Catat semua pesanan lewat aplikasi**, termasuk pesanan pelanggan tetap dan kolaborasi lewat MacLab. Invoice lama tidak menyimpan tanggal kirim dan status bayar, jadi tanpa data aplikasi kelima pertanyaan tetap tidak terjawab.
 2. **Pakai tanda lewat batas bayar dan daftar tagihan terbuka** di dasbor untuk menagih. Di data dummy, 5 dari 12 tagihan terbuka berumur lebih dari 7 hari; pola seperti ini baru terlihat kalau tagihan dikirim dari aplikasi.
