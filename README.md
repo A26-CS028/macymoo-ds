@@ -118,7 +118,7 @@ di-deploy. Sumber datanya dipilih di sidebar:
   Dasbor hanya membaca kolom yang dibutuhkan; kolom lain, termasuk nama, HP, alamat, dan token, dibuang
   saat dibaca. Sebelum dipakai, data dicek: kolom wajib, angka tidak negatif, format tanggal, status
   pesanan yang dikenal, dan relasi antartabel. Kalau ada yang salah, dasbor menampilkan daftar masalahnya
-  dan tidak menghitung apa pun. File maksimal 20 MB per tabel dan hanya diproses di memori, tidak disimpan.
+  dan tidak menghitung apa pun. File maksimal 20 MB per tabel (juga diatur di `.streamlit/config.toml`). Data hanya diproses di memori, tidak ditulis ke disk; hasil bacaan terakhir ditahan di memori paling lama 10 menit untuk mempercepat tampilan.
 
 Ekspor dari database aplikasi (hanya kolom yang dipakai, tanpa data pribadi):
 
