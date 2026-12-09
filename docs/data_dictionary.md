@@ -1,9 +1,9 @@
 # Data Dictionary macyMOO
 
-**Versi:** 1.5 · **Tanggal:** 3 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
-**Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), dan `003_admin_akun.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `71a06d5` (1 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
+**Versi:** 1.6 · **Tanggal:** 9 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
+**Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), `003_admin_akun.sql`, dan `004_menu_hapus.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `f75f59b` (7 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
 **Acuan lain:** `macymoo_Keputusan_Final.md` (KF), `erd_review_notes.md`, kesepakatan label MooLabel v0.3.
-**Database:** PostgreSQL (Neon) · 17 tabel · 104 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
+**Database:** PostgreSQL (Neon) · 17 tabel · 106 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
 
 Full-Stack adalah pemilik skema dan migrasi. Nama kolom di dokumen ini mengikuti SQL apa adanya; perubahan kolom harus dikabarkan ke DS agar dokumen ini diperbarui.
 
@@ -32,6 +32,8 @@ Daftar menu yang dijual.
 | menus | `price` | INTEGER | Harga dasar saat ini (Rp) | NOT NULL, CHECK ≥ 0. Mis. `35000` | Pemilik UMKM | Harga saat pesan disalin ke `order_items.unit_price` |
 | menus | `photo_url` | TEXT | URL foto menu | Opsional | Vercel Blob | |
 | menus | `is_available` | BOOLEAN | Status tersedia/habis | NOT NULL, DEFAULT `true` | Pemilik UMKM | |
+| menus | `is_core` | BOOLEAN | Penanda menu bawaan (Mackster, Nutrimac, Wraphoria, Mac Bites) | NOT NULL, DEFAULT `false` | Migrasi 004 (4 menu dengan `id` terkecil) | Menu bawaan tidak bisa dihapus (409 `MENU_BAWAAN`) |
+| menus | `deleted_at` | TIMESTAMPTZ | Waktu menu tambahan dihapus | Opsional; NULL = belum dihapus | Backend (Hapus menu) | Soft delete: baris tetap ada agar pesanan lama masih punya nama menu; `is_available` ikut `false` |
 
 ## 2. menu_options
 
@@ -286,6 +288,7 @@ Sesuai kesepakatan label v0.3 dengan AI Engineer (dikonfirmasi pemilik UMKM). Ur
 
 - Tidak ada `terms_accepted`, `is_anonymized`, `confirmed_at`, `updated_at` di `orders` (T13).
 - Nama menu tidak disalin ke `order_items`; mengganti `menus.name` mengubah tampilan pesanan lama (T16).
+- Menu yang dihapus tetap ada di `menus` (`deleted_at` terisi), jadi omzet per menu dari pesanan lama tetap terhitung.
 
 ## 22. Dataset MooLabel (`moolabel_v1.csv`)
 
@@ -325,3 +328,4 @@ Tanpa label 17,0%, multi-label 26,0%. Catatan tulisan anggota (`M##`) belum dima
 | 1.3 | 13 Nov 2026 | Mengikuti `001_init.sql` commit `250911f`: nilai `orders.status`, `pay_status`, `deliveries.delivery_status`, dan `order_events` ditulis `snake_case` sama dengan OpenAPI; `event_type` menjadi 8 nilai; tambah kolom `menus.description` (92 kolom) |
 | 1.4 | 1 Des 2026 | Mengikuti migrasi `003_admin_akun.sql` (FS PR #86, commit `71a06d5`): kolom `email`, `email_verified_at`, `password_changed_at` di `admin_users`; tabel baru `admin_codes` sebagai bagian 11a (nomor bagian lain tetap, jadi rujukan bagian 17 dan 18 tidak berubah); PII admin di bagian 20 (17 tabel, 104 kolom) |
 | 1.5 | 3 Des 2026 | Menyamakan rumus lewat batas bayar di bagian 18 dengan `isOverdue` di aplikasi (`macymoo-fs`): menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0` (disetujui DS 2) |
+| 1.6 | 9 Des 2026 | Mengikuti migrasi `004_menu_hapus.sql` (FS PR #122, commit `f75f59b`): kolom `is_core` dan `deleted_at` di `menus` untuk hapus menu tambahan (soft delete); catatan menu terhapus di bagian 21 (17 tabel, 106 kolom) |
