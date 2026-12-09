@@ -16,7 +16,7 @@ KF = *Keputusan Final* (dokumen tim di luar repo, versi 18 November 2026); angka
 | L07 | Invoice nomor 009 dan revisi v1/v2 dari WPH/007 tidak ada | Penomoran | Dataset mungkin tidak lengkap |
 | L08 | 10/11 invoice untuk satu pelanggan dengan satu menu (juga dicatat di KF 9.5) | Inventaris | Hasil tidak mewakili seluruh penjualan; tidak cukup untuk forecasting |
 | L09 | Belum ada pesanan asli di aplikasi. Per 1 Des 2026 production hanya berisi 17 pesanan uji (16 Dibatalkan, 1 Selesai Rp35.000), dan demo memakai data uji (KF 15) | Aplikasi (production) | Cek ketepatan akhir dengan data aplikasi ditunda sampai pemilik UMKM memakai aplikasi. Rumus sudah dibuktikan di data dummy (notebook 03) dan dibandingkan dengan Rekap aplikasi (notebook 02) |
-| L10 | Model sentimen ulasan dilatih dengan data publik PRDECT-ID (ulasan produk Tokopedia, 29 kategori, CC BY 4.0) dan 500 ulasan makanan sintetis (8,6%). Belum ada ulasan macyourmoo yang bisa dipakai: per 4 Des 2026 aplikasi baru punya 1 ulasan uji | Dataset sentimen (`sentimen-dataset/`) | Domain berbeda (hanya 200 ulasan Food and Drink); label model hanya bantuan baca di Moderasi Ulasan, bukan dasar moderasi. Latih ulang dengan ulasan asli setelah cukup banyak |
+| L10 | Model sentimen ulasan dilatih dengan data publik PRDECT-ID (ulasan produk Tokopedia, 29 kategori, CC BY 4.0) dan 780 ulasan makanan sintetis (12,9%). Belum ada ulasan macyourmoo yang bisa dipakai: per 4 Des 2026 aplikasi baru punya 1 ulasan uji | Dataset sentimen (`sentimen-dataset/`) | Domain berbeda (hanya 200 ulasan Food and Drink); label model hanya bantuan baca di Moderasi Ulasan, bukan dasar moderasi. Latih ulang dengan ulasan asli setelah cukup banyak |
 
 ## B. Format yang tidak konsisten
 
