@@ -24,7 +24,7 @@ def tabel_dummy() -> dict[str, pd.DataFrame]:
     return {n: baca(DATA / f"{n}_dummy.csv", n) for n in KOLOM}
 
 
-@st.cache_data
+@st.cache_data(max_entries=1, ttl=600)
 def tabel_unggahan(isi: tuple[tuple[str, bytes], ...]) -> dict[str, pd.DataFrame]:
     return {n: baca(BytesIO(b), n) for n, b in isi}
 

@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.env.*
 .envrc
 .venv
 env/
@@ -231,7 +232,12 @@ invoice/
 data/**/*.pdf
 
 # Ekspor tabel aplikasi untuk dasbor Streamlit (data usaha asli, simpan di Drive tim)
-/orders.csv
-/deliveries.csv
-/order_items.csv
-/order_item_options.csv
+orders.csv
+deliveries.csv
+order_items.csv
+order_item_options.csv
+
+# Model dan ekspor spreadsheet tidak disimpan di repo ini (model ada di macymoo-ai)
+*.joblib
+*.pkl
+*.xlsx
