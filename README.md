@@ -143,7 +143,7 @@ Ringkasan dari `reports/temuan_rekomendasi.md` (1 Des 2026). Angka di bawah bera
 
 ## Repo terkait
 
-- [macymoo-fs](https://github.com/A26-CS028/macymoo-fs): kontrak API ada di `docs/openapi.yaml`
+- [macymoo-fs](https://github.com/A26-CS028/macymoo-fs): kontrak API ada di `docs/openapi.yaml`, bisa dibaca dan dicoba lewat Swagger UI di https://macymoo-api.vercel.app/api-docs
 - [macymoo-ai](https://github.com/A26-CS028/macymoo-ai)
 
 ## Aturan kerja
