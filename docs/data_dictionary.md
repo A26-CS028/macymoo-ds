@@ -1,7 +1,8 @@
 # Data Dictionary macyMOO
 
-**Versi:** 1.6 · **Tanggal:** 9 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
+**Versi:** 1.7 · **Tanggal:** 15 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
 **Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), `003_admin_akun.sql`, dan `004_menu_hapus.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `f75f59b` (7 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
+**Acuan pemakaian `chat_logs`:** `backend/src/routes/admin/complaints.js` (FS PR #120) dan `backend/src/routes/public/moobot.js` (FS PR #125, commit `c34206a`); skema tabel tidak berubah.
 **Acuan lain:** `macymoo_Keputusan_Final.md` (KF), `erd_review_notes.md`, kesepakatan label MooLabel v0.3.
 **Database:** PostgreSQL (Neon) · 17 tabel · 106 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
 
@@ -227,8 +228,14 @@ Lewat batas bayar tidak dicatat sebagai event; dihitung dari `orders.invoice_sen
 |---|---|---|---|---|---|---|
 | chat_logs | `id` | INTEGER | Identitas log | PK, identity | Sistem | |
 | chat_logs | `user_message` | TEXT | Pertanyaan pengunjung ke MooBot | NOT NULL | Widget MooBot | Bisa memuat PII |
-| chat_logs | `bot_reply` | TEXT | Jawaban MooBot | Opsional | Layanan MooBot | |
-| chat_logs | `created_at` | TIMESTAMPTZ | Waktu tanya-jawab | NOT NULL, DEFAULT now() | Sistem | Untuk pembersihan log |
+| chat_logs | `bot_reply` | TEXT | Jawaban MooBot | Opsional; `NULL` kalau MooBot gagal menjawab | Layanan MooBot | Penanda keluhan: balasan yang diawali `Mohon maaf atas ketidaknyamanannya. Silakan sampaikan keluhanmu` (tidak ada kolom penanda) |
+| chat_logs | `created_at` | TIMESTAMPTZ | Waktu tanya-jawab | NOT NULL, DEFAULT now() | Sistem | Dasar pembersihan: chat biasa dihapus setelah 30 hari |
+
+Pemakaian di aplikasi:
+
+- **Keluhan:** chat yang `bot_reply`-nya diawali kalimat penanda di atas tampil di Moderasi & Privasi (`GET /admin/complaints`, 100 terbaru). Admin bisa menghapusnya (`DELETE /admin/complaints/{id}`, hapus permanen); endpoint ini tidak bisa menghapus chat biasa. Kalimat penanda harus sama dengan awalan balasan keluhan di macymoo-ai; kalau teksnya diubah, keluhan lama tidak lagi dikenali.
+- **Chat biasa** (bukan keluhan, termasuk `bot_reply` `NULL`) dihapus setelah 30 hari karena `user_message` bisa memuat data pribadi. Pembersihan berjalan sesekali saat ada chat baru (peluang 5% per chat, tanpa cron), jadi chat bisa tersimpan sedikit lebih lama dari 30 hari. Keluhan tidak ikut dihapus otomatis.
+- **Untuk analisis:** `chat_logs` bukan riwayat lengkap. Chat biasa hanya ada untuk sekitar 30 hari terakhir, dan jumlah keluhan bisa berkurang karena dihapus admin. Tabel ini tidak dipakai untuk pertanyaan bisnis Q1–Q5.
 
 ## 16. rate_limits
 
@@ -289,6 +296,7 @@ Sesuai kesepakatan label v0.3 dengan AI Engineer (dikonfirmasi pemilik UMKM). Ur
 - Tidak ada `terms_accepted`, `is_anonymized`, `confirmed_at`, `updated_at` di `orders` (T13).
 - Nama menu tidak disalin ke `order_items`; mengganti `menus.name` mengubah tampilan pesanan lama (T16).
 - Menu yang dihapus tetap ada di `menus` (`deleted_at` terisi), jadi omzet per menu dari pesanan lama tetap terhitung.
+- Keluhan MooBot di `chat_logs` dikenali dari awal teks `bot_reply`, bukan dari kolom penanda (bagian 15).
 
 ## 22. Dataset MooLabel (`moolabel_v1.csv`)
 
@@ -329,3 +337,4 @@ Tanpa label 17,0%, multi-label 26,0%. Catatan tulisan anggota (`M##`) belum dima
 | 1.4 | 1 Des 2026 | Mengikuti migrasi `003_admin_akun.sql` (FS PR #86, commit `71a06d5`): kolom `email`, `email_verified_at`, `password_changed_at` di `admin_users`; tabel baru `admin_codes` sebagai bagian 11a (nomor bagian lain tetap, jadi rujukan bagian 17 dan 18 tidak berubah); PII admin di bagian 20 (17 tabel, 104 kolom) |
 | 1.5 | 3 Des 2026 | Menyamakan rumus lewat batas bayar di bagian 18 dengan `isOverdue` di aplikasi (`macymoo-fs`): menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0` (disetujui DS 2) |
 | 1.6 | 9 Des 2026 | Mengikuti migrasi `004_menu_hapus.sql` (FS PR #122, commit `f75f59b`): kolom `is_core` dan `deleted_at` di `menus` untuk hapus menu tambahan (soft delete); catatan menu terhapus di bagian 21 (17 tabel, 106 kolom) |
+| 1.7 | 15 Des 2026 | Pemakaian `chat_logs` di bagian 15 mengikuti aplikasi: keluhan dikenali dari awalan `bot_reply` dan bisa dihapus admin (FS PR #120), chat biasa dihapus setelah 30 hari (FS PR #125); catatan di bagian 21. Skema tidak berubah (17 tabel, 106 kolom) |
