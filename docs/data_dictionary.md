@@ -1,7 +1,7 @@
 # Data Dictionary macyMOO
 
-**Versi:** 1.7 · **Tanggal:** 15 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
-**Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), `003_admin_akun.sql`, dan `004_menu_hapus.sql` repo `A26-CS028/macymoo-fs`, branch `main`, commit `f75f59b` (7 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
+**Versi:** 1.8 · **Tanggal:** 16 Desember 2026 · **Disusun oleh:** DS 2, Tim A26-CS028
+**Acuan skema:** `backend/migrations/001_init.sql`, `002_recap_view.sql` (view rekap), `003_admin_akun.sql`, `004_menu_hapus.sql`, dan `005_event_link_baru.sql` (FS PR #129, commit `2487dd9`) repo `A26-CS028/macymoo-fs`, branch `main`, commit `f75f59b` (7 Des 2026). Review ERD dinyatakan selesai oleh Full-Stack.
 **Acuan pemakaian `chat_logs`:** `backend/src/routes/admin/complaints.js` (FS PR #120) dan `backend/src/routes/public/moobot.js` (FS PR #125, commit `c34206a`); skema tabel tidak berubah.
 **Acuan lain:** `macymoo_Keputusan_Final.md` (KF), `erd_review_notes.md`, kesepakatan label MooLabel v0.3.
 **Database:** PostgreSQL (Neon) · 17 tabel · 106 kolom. Uang = `INTEGER` Rupiah bulat. Waktu = `TIMESTAMPTZ`; tanggal bisnis dihitung zona Asia/Jakarta.
@@ -196,7 +196,7 @@ Riwayat kejadian pesanan.
 | order_events | `order_id` | INTEGER | Pesanan terkait | FK → `orders.id`, NOT NULL | 1 pesanan : N event | |
 | order_events | `delivery_id` | INTEGER | Pengiriman terkait | FK → `deliveries.id`, opsional | | Diisi untuk `rescheduled` satu pengiriman |
 | order_events | `admin_id` | INTEGER | Admin pelaku | FK → `admin_users.id`, opsional | | |
-| order_events | `event_type` | TEXT | Jenis event | NOT NULL, CHECK `order_created`, `confirmed`, `bill_sent`, `rescheduled`, `delivery_delivered`, `payment_recorded`, `cancelled`, `completed` | Backend | Penolakan pesanan = `cancelled` (dibedakan dari `from_status`). Satu pembatalan = satu event `cancelled`. Lewat batas bayar tidak punya event |
+| order_events | `event_type` | TEXT | Jenis event | NOT NULL, CHECK `order_created`, `confirmed`, `bill_sent`, `rescheduled`, `delivery_delivered`, `payment_recorded`, `cancelled`, `completed`, `link_renewed` | Backend | Penolakan pesanan = `cancelled` (dibedakan dari `from_status`). Satu pembatalan = satu event `cancelled`. `link_renewed` = admin memakai Buat link baru; status pesanan tidak berubah (`from_status` = `to_status`) dan token baru tidak disimpan di event. Lewat batas bayar tidak punya event |
 | order_events | `from_status` | TEXT | Status sebelum | CHECK lima status pesanan | Backend | |
 | order_events | `to_status` | TEXT | Status sesudah | CHECK lima status pesanan | Backend | |
 | order_events | `old_date` | DATE | Tanggal kirim lama | Opsional | Backend | Untuk `rescheduled` |
@@ -338,3 +338,4 @@ Tanpa label 17,0%, multi-label 26,0%. Catatan tulisan anggota (`M##`) belum dima
 | 1.5 | 3 Des 2026 | Menyamakan rumus lewat batas bayar di bagian 18 dengan `isOverdue` di aplikasi (`macymoo-fs`): menambahkan `status = 'menunggu_pembayaran'` dan menghapus syarat `pembayaran bersih = 0` (disetujui DS 2) |
 | 1.6 | 9 Des 2026 | Mengikuti migrasi `004_menu_hapus.sql` (FS PR #122, commit `f75f59b`): kolom `is_core` dan `deleted_at` di `menus` untuk hapus menu tambahan (soft delete); catatan menu terhapus di bagian 21 (17 tabel, 106 kolom) |
 | 1.7 | 15 Des 2026 | Pemakaian `chat_logs` di bagian 15 mengikuti aplikasi: keluhan dikenali dari awalan `bot_reply` dan bisa dihapus admin (FS PR #120), chat biasa dihapus setelah 30 hari (FS PR #125); catatan di bagian 21. Skema tidak berubah (17 tabel, 106 kolom) |
+| 1.8 | 16 Des 2026 | Mengikuti migrasi `005_event_link_baru.sql` (FS PR #129, commit `2487dd9`): `order_events.event_type` bertambah `link_renewed` (9 nilai). Jumlah tabel dan kolom tidak berubah (17 tabel, 106 kolom). Data dummy tidak membuat event ini |
