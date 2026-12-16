@@ -14,7 +14,7 @@ Isinya analisis data pesanan serta pembuat dataset MooLabel dan dataset sentimen
 | `moolabel-dataset/` | Template, pembuat, validator, dan sampel cek ulang dataset MooLabel |
 | `sentimen-dataset/` | Penyiapan (`prepare.py`) dan validator dataset sentimen ulasan: data publik PRDECT-ID ditambah ulasan makanan sintetis (`sintetis_makanan.py`) |
 | `streamlit/` | Dasbor Rekap lokal (`app.py`): data dummy atau CSV unggahan dari database aplikasi. Fungsi baca dan periksa data di `rekap_data.py`, tesnya `test_rekap_data.py` |
-| `reports/` | `temuan_rekomendasi.md`, dan template Excel Rekap Penjualan Mingguan bergaya macyourmoo di `template_rekap/` (tabel kosong; dibuat ulang dengan `buat_template.py`) |
+| `reports/` | `temuan_rekomendasi.md`, dan template Excel Rekap Penjualan Mingguan bergaya macyourmoo di `template_rekap/` (tabel kosong; dibuat ulang dengan `buat_template.py`). Unduhan Rekap di dasbor web sudah bertampilan sama; template dipakai untuk menggabungkan beberapa unduhan |
 | `docs/` | Kamus data (`data_dictionary.md`), aturan dan keterbatasan data termasuk definisi omzet D01/D02 (`data_limitation_log.md`), pertanyaan bisnis, pemetaan kebutuhan data, kesepakatan label MooLabel, review ERD dan invoice, serta dokumentasi minggu 1 (docx dan PDF) |
 
 ## Dataset MooLabel
@@ -111,7 +111,7 @@ pesanan dibatalkan, tagihan terbuka Rp2.052.000). Satu-satunya beda adalah pembu
 
 `streamlit/app.py` menampilkan omzet harian atau mingguan, jumlah pesanan, ongkir, dan pesanan batal,
 dengan filter tanggal kirim dan unduh CSV. Dasbor ini hanya dijalankan di komputer anggota tim dan tidak
-di-deploy. Sumber datanya dipilih di sidebar:
+di-deploy dan hanya bisa dibuka dari komputer itu (`localhost`). Sumber datanya dipilih di sidebar:
 
 - **Data dummy (bawaan):** `data/dummy/*_dummy.csv`.
 - **Unggah CSV:** empat file `orders.csv`, `deliveries.csv`, `order_items.csv`, dan
