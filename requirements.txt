@@ -3,3 +3,4 @@ tzdata
 matplotlib>=3.8
 jupyter
 streamlit>=1.50
+openpyxl

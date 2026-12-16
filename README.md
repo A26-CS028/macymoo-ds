@@ -14,7 +14,7 @@ Isinya analisis data pesanan serta pembuat dataset MooLabel dan dataset sentimen
 | `moolabel-dataset/` | Template, pembuat, validator, dan sampel cek ulang dataset MooLabel |
 | `sentimen-dataset/` | Penyiapan (`prepare.py`) dan validator dataset sentimen ulasan: data publik PRDECT-ID ditambah ulasan makanan sintetis (`sintetis_makanan.py`) |
 | `streamlit/` | Dasbor Rekap lokal (`app.py`): data dummy atau CSV unggahan dari database aplikasi. Fungsi baca dan periksa data di `rekap_data.py`, tesnya `test_rekap_data.py` |
-| `reports/` | `temuan_rekomendasi.md` |
+| `reports/` | `temuan_rekomendasi.md`, dan template Excel Rekap Penjualan Mingguan bergaya macyourmoo di `template_rekap/` (tabel kosong; dibuat ulang dengan `buat_template.py`) |
 | `docs/` | Kamus data (`data_dictionary.md`), aturan dan keterbatasan data termasuk definisi omzet D01/D02 (`data_limitation_log.md`), pertanyaan bisnis, pemetaan kebutuhan data, kesepakatan label MooLabel, review ERD dan invoice, serta dokumentasi minggu 1 (docx dan PDF) |
 
 ## Dataset MooLabel
@@ -76,6 +76,7 @@ jupyter notebook notebooks/02_pertanyaan_bisnis.ipynb   # omzet harian, mingguan
 jupyter notebook notebooks/03_cek_ketepatan.ipynb       # pertanyaan bisnis Q2-Q5 dan cek ketepatan
 streamlit run streamlit/app.py          # dasbor Rekap lokal (data dummy atau CSV unggahan)
 python3 streamlit/test_rekap_data.py    # tes baca dan periksa data dasbor
+python3 reports/template_rekap/buat_template.py   # buat ulang template Excel Rekap Mingguan
 python3 moolabel-dataset/validate.py    # periksa moolabel_v2.csv
 python3 sentimen-dataset/prepare.py     # dari data/raw/prdect-id.csv (unduh dulu, lihat Dataset sentimen ulasan)
 python3 sentimen-dataset/validate.py    # periksa sentimen_v2.csv

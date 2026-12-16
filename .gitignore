@@ -241,3 +241,5 @@ order_item_options.csv
 *.joblib
 *.pkl
 *.xlsx
+# Kecuali template Rekap (tabel kosong, tanpa data usaha)
+!reports/template_rekap/Rekap_Mingguan_macyourmoo.xlsx
