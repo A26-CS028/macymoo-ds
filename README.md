@@ -8,7 +8,7 @@ Isinya analisis data pesanan serta pembuat dataset MooLabel dan dataset sentimen
 | Folder | Isi |
 |---|---|
 | `data/dummy/` | Pembuat data pesanan dummy (`generate_orders.py`) dan hasilnya |
-| `data/raw/` | Invoice asli. Tidak di-commit (di-.gitignore), disimpan di Drive tim |
+| `data/raw/` | Data mentah: invoice asli dan `prdect-id.csv` (ulasan publik). Tidak di-commit (di-.gitignore); invoice asli disimpan di Drive tim |
 | `data/processed/` | Data olahan. Tidak di-commit jika berasal dari invoice asli |
 | `notebooks/` | `01_wrangling` (11 invoice asli), `02_pertanyaan_bisnis` (omzet harian dan mingguan, Q1 omzet per menu, pembanding Rekap aplikasi), `03_cek_ketepatan` (Q2 sampai Q5, masing-masing dengan cek ketepatan) |
 | `moolabel-dataset/` | Template, pembuat, validator, dan sampel cek ulang dataset MooLabel |

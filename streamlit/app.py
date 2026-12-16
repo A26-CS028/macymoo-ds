@@ -72,7 +72,7 @@ if pilihan == "Unggah CSV":
         st.stop()
     label = "unggahan"
     st.success(f"**DATA UNGGAHAN**: {len(tabel['orders'])} pesanan, {len(tabel['deliveries'])} pengiriman. "
-               "Data hanya diproses di komputer ini dan tidak disimpan.")
+               "Data hanya diproses di komputer ini dan tidak ditulis ke disk; hasil bacaan ditahan di memori paling lama 10 menit.")
 else:
     tabel = tabel_dummy()
     label = "dummy"
