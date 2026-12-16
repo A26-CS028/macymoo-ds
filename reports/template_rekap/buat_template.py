@@ -146,8 +146,8 @@ def buat():
     # Cara pakai
     ws.cell(r0, 6, 'Cara pakai').font = Font(name=F, bold=True, color=UNGU)
     catatan = [
-        '1. Dasbor admin > Rekap Keuangan > Mingguan > Unduh (rekap-weekly-….xlsx).',
-        f'2. Salin baris data unduhan (tanpa judul kolom) ke baris {AWAL}–{AKHIR}, kolom A–I.',
+        '1. Unduhan Rekap sudah bergaya ini. Template untuk menggabungkan beberapa unduhan.',
+        f'2. Salin baris datanya saja (tanpa kop, Total, Ringkasan) ke baris {AWAL}–{AKHIR}, kolom A–I.',
         '3. Total, ringkasan, dan periode di kop terisi otomatis.',
         f'4. Lebih dari {BARIS} minggu: sisipkan baris di antara baris {AWAL} dan {AKHIR} supaya rumus ikut melebar.',
         'Contoh satu baris (angka contoh, bukan data asli):',
